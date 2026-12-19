@@ -1,0 +1,478 @@
+/* Tender Paper Theme v1.0
+ * Shared high-priority visual layer for consumer, enterprise and internal pages.
+ * Source of truth: agent_layer/app/static/tender-paper-theme.css
+ */
+:root {
+  color-scheme: light;
+  --paper-canvas: #f4f1e8;
+  --paper-canvas-deep: #ebe6da;
+  --paper-surface: #fffdf8;
+  --paper-surface-soft: #f8f5ed;
+  --paper-surface-muted: #f0ece2;
+  --paper-ink: #2d2d2a;
+  --paper-ink-strong: #1d1d1a;
+  --paper-muted: #696d64;
+  --paper-faint: #96988f;
+  --paper-line: #ddd8cd;
+  --paper-line-strong: #c9c3b6;
+  --paper-olive: #5a6a3b;
+  --paper-olive-strong: #46542d;
+  --paper-olive-soft: #e9eddf;
+  --paper-ochre: #a57935;
+  --paper-ochre-soft: #f4e7cf;
+  --paper-mauve: #756781;
+  --paper-mauve-soft: #ece7f0;
+  --paper-blue-gray: #607684;
+  --paper-blue-soft: #e5ecef;
+  --paper-danger: #9b443e;
+  --paper-danger-soft: #f5dfdc;
+  --paper-shadow: 0 14px 38px rgba(67, 62, 50, .08);
+  --paper-shadow-soft: 0 6px 18px rgba(67, 62, 50, .055);
+  --paper-radius: 16px;
+  --paper-radius-sm: 10px;
+  --paper-font-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --paper-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --paper-grid: linear-gradient(rgba(95, 112, 98, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 112, 98, .055) 1px, transparent 1px);
+  --t-viz-subject: #1f7a5a;
+  --t-viz-domain: #4f8f73;
+  --t-viz-unit: #c28d3e;
+  --t-viz-concept: #5c79a0;
+  --t-viz-current: var(--paper-ochre);
+  --t-viz-relation: var(--paper-mauve);
+
+  --bg: var(--paper-canvas);
+  --bg-2: var(--paper-surface-soft);
+  --bg-elevated: var(--paper-surface);
+  --paper: var(--paper-surface);
+  --panel: var(--paper-surface);
+  --panel-2: var(--paper-surface-soft);
+  --panel2: var(--paper-surface-soft);
+  --panel-3: var(--paper-surface-muted);
+  --panel-soft: var(--paper-surface-soft);
+  --panel-strong: var(--paper-surface);
+  --surface: var(--paper-surface);
+  --ink: var(--paper-ink);
+  --text: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --faint: var(--paper-faint);
+  --line: var(--paper-line);
+  --line-strong: var(--paper-line-strong);
+  --accent: var(--paper-olive);
+  --accent-ink: #ffffff;
+  --accent-soft: var(--paper-olive-soft);
+  --accent-strong: var(--paper-olive-strong);
+  --green: var(--paper-olive);
+  --green2: #71815a;
+  --mint: var(--paper-olive-soft);
+  --mint-soft: #f0f3e9;
+  --amber: var(--paper-ochre);
+  --amber-soft: var(--paper-ochre-soft);
+  --rose: var(--paper-danger);
+  --rose-soft: var(--paper-danger-soft);
+  --blue: var(--paper-blue-gray);
+  --blue-soft: var(--paper-blue-soft);
+  --danger: var(--paper-danger);
+  --danger-soft: var(--paper-danger-soft);
+  --info: var(--paper-blue-gray);
+  --info-soft: var(--paper-blue-soft);
+  --shadow: var(--paper-shadow);
+  --shadow-soft: var(--paper-shadow-soft);
+  --radius: var(--paper-radius);
+  --radius-sm: var(--paper-radius-sm);
+  --radius-md: 12px;
+  --radius-lg: var(--paper-radius);
+  --radius-xl: 24px;
+  --soft: var(--paper-surface-soft);
+  --t-font-sans: var(--paper-font-sans);
+  --t-font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --t-page: var(--paper-canvas);
+  --t-surface: var(--paper-surface);
+  --t-surface-raised: #ffffff;
+  --t-text: var(--paper-ink);
+  --t-text-muted: var(--paper-muted);
+  --t-line: var(--paper-line);
+  --t-primary: var(--paper-olive);
+  --t-primary-ink: #fff;
+  --t-accent-soft: var(--paper-olive-soft);
+  --t-success: var(--paper-olive);
+  --t-warning: var(--paper-ochre);
+  --t-warning-soft: var(--paper-ochre-soft);
+  --t-danger: var(--paper-danger);
+  --t-danger-soft: var(--paper-danger-soft);
+  --t-info: var(--paper-blue-gray);
+  --t-info-soft: var(--paper-blue-soft);
+  --t-focus: var(--paper-olive);
+  --t-shadow-1: var(--paper-shadow-soft);
+  --t-shadow-2: var(--paper-shadow);
+  --kf-bg: var(--paper-canvas);
+  --kf-paper: var(--paper-surface);
+  --kf-paper-2: var(--paper-surface-soft);
+  --kf-ink: var(--paper-ink);
+  --kf-muted: var(--paper-muted);
+  --kf-line: var(--paper-line);
+  --kf-green: var(--paper-olive);
+  --kf-green-soft: var(--paper-olive-soft);
+  --kf-terra: var(--paper-ochre);
+  --kf-gold: var(--paper-ochre);
+  --kf-violet: var(--paper-mauve);
+  --kf-danger: var(--paper-danger);
+  --kf-shadow: var(--paper-shadow);
+}
+
+body.tender-paper {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--paper-ink) !important;
+  background-color: var(--paper-canvas) !important;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(255, 248, 227, .9), transparent 28rem),
+    radial-gradient(circle at 100% 16%, rgba(225, 232, 211, .58), transparent 30rem),
+    var(--paper-grid) !important;
+  background-size: auto, auto, 28px 28px, 28px 28px !important;
+  font-family: var(--paper-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.tender-paper * { box-sizing: border-box; }
+body.tender-paper :is(h1, h2, h3, .display-title, .hero-title) {
+  color: var(--paper-ink-strong) !important;
+  font-family: var(--paper-font-serif);
+  letter-spacing: -.018em;
+}
+body.tender-paper :is(h4, h5, h6, strong, b, legend, summary) { color: var(--paper-ink) !important; }
+body.tender-paper :is(p, small, figcaption, .muted, .subtitle, .description, .hint) { color: var(--paper-muted) !important; }
+body.tender-paper a { color: var(--paper-olive); }
+body.tender-paper a:hover { color: var(--paper-olive-strong); }
+body.tender-paper ::selection { color: var(--paper-ink-strong); background: #dce3c9; }
+body.tender-paper :is(.site-header, .topbar, .app-header, .ds-header, .command-header, .internal-header, .enterprise-header) {
+  color: var(--paper-ink) !important;
+  background: rgba(250, 247, 239, .94) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: 0 5px 22px rgba(64, 60, 48, .055) !important;
+  backdrop-filter: blur(16px);
+}
+body.tender-paper :is(.nav, .sidebar, .side-nav, .rail-nav, .ds-nav, .nav-shell, .enterprise-sidebar, .internal-sidebar) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is(.nav a, .side-nav a, .rail-nav a, .ds-nav a, .sidebar a) {
+  color: var(--paper-muted) !important;
+  border-radius: 10px;
+}
+body.tender-paper :is(.nav a, .side-nav a, .rail-nav a, .ds-nav a, .sidebar a):hover {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface-soft) !important;
+}
+body.tender-paper :is([aria-current="page"], .active, .is-active):not(.kf-node) {
+  color: var(--paper-olive-strong) !important;
+}
+body.tender-paper :is(.mode-switch a[aria-current="page"], .nav a[aria-current="page"], .side-nav a[aria-current="page"]) {
+  color: #fff !important;
+  background: var(--paper-olive) !important;
+  border-color: var(--paper-olive) !important;
+}
+body.tender-paper :is(.panel, [class$="-panel"], .card, [class$="-card"], .tender-card, .tender-surface, .surface, .form-card, .login-card, .result-card, .team-metric, .ds-surface-box) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow-soft);
+}
+body.tender-paper :is(.panel-head, .card-head, .dialog-head, .toolbar, .queue-toolbar, .session-toolbar, .ambient-toolbar) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface-soft) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is(.hero, .page-hero, .team-hero, .enterprise-hero, .internal-hero, .kf-hero) {
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-line) !important;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(190, 207, 175, .34), transparent 24rem),
+    linear-gradient(135deg, var(--paper-surface) 0%, #f7f3e9 60%, #eee9dd 100%) !important;
+  box-shadow: var(--paper-shadow) !important;
+}
+body.tender-paper :is(.hero, .page-hero, .team-hero, .enterprise-hero, .internal-hero, .kf-hero) :is(h1, h2, h3, p, span, small, strong) {
+  color: inherit !important;
+}
+body.tender-paper :is(.hero, .page-hero, .team-hero, .enterprise-hero, .internal-hero, .kf-hero) p { color: var(--paper-muted) !important; }
+body.tender-paper :is(.hero-state, .hero-status, .hero-status-note) {
+  color: var(--paper-ink) !important;
+  background: rgba(255, 253, 248, .9) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow-soft) !important;
+}
+body.tender-paper :is(.hero-state, .hero-status, .hero-status-note) :is(h1, h2, h3, p, span, small, strong) { color: inherit !important; }
+body.tender-paper :is(.metric, .metric-card, .data-card, .stat-card, .kf-metric, .team-metric, .side-card, .summary-card) {
+  color: var(--paper-ink) !important;
+  background: rgba(255, 253, 248, .92) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is(button, .button, .btn, .primary, .ghost, .tender-button, .kf-button, .kf-button-ghost, .button-primary, .button-quiet, .button-danger) {
+  color: var(--paper-ink) !important;
+  border-color: var(--paper-line-strong) !important;
+  background: var(--paper-surface) !important;
+  box-shadow: none;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+body.tender-paper :is(button, .button, .btn, .primary, .ghost, .tender-button, .kf-button, .kf-button-ghost, .button-primary, .button-quiet, .button-danger):hover:not(:disabled) {
+  color: var(--paper-olive-strong) !important;
+  border-color: #9eaa7f !important;
+  background: #f8f8f0 !important;
+}
+body.tender-paper :is(.primary, .button-primary, .tender-button--primary, .kf-button, button[type="submit"], .save-btn) {
+  color: #fff !important;
+  border-color: var(--paper-olive) !important;
+  background: var(--paper-olive) !important;
+}
+body.tender-paper :is(.primary, .button-primary, .tender-button--primary, .kf-button, button[type="submit"], .save-btn):hover:not(:disabled) {
+  color: #fff !important;
+  border-color: var(--paper-olive-strong) !important;
+  background: var(--paper-olive-strong) !important;
+}
+body.tender-paper :is(button:disabled, [aria-disabled="true"], .disabled) { opacity: .55 !important; cursor: not-allowed !important; }
+body.tender-paper :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea, .tender-input, .tender-select, .tender-textarea) {
+  color: var(--paper-ink) !important;
+  background: #fffefa !important;
+  border-color: var(--paper-line-strong) !important;
+  box-shadow: inset 0 1px 2px rgba(65, 61, 50, .035);
+}
+body.tender-paper :is(input, select, textarea)::placeholder { color: var(--paper-faint) !important; }
+body.tender-paper :is(input, select, textarea, button, a):focus-visible { outline: 3px solid rgba(90, 106, 59, .35) !important; outline-offset: 2px; }
+body.tender-paper input[type="range"] { accent-color: var(--paper-olive); }
+body.tender-paper input[type="checkbox"], body.tender-paper input[type="radio"] { accent-color: var(--paper-olive); }
+body.tender-paper :is(.pill, .badge, .chip, .kf-chip, .status-badge, .live-chip, .connector-pill, .metric-tag) {
+  color: var(--paper-olive-strong) !important;
+  background: var(--paper-olive-soft) !important;
+  border-color: #ccd5b8 !important;
+}
+body.tender-paper :is(.status, .status-block, .form-status, .kf-status, .page-status, .tender-status) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface-soft) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is([role="alert"], .error, .is-error, [data-state="failed"], .tender-status--error, .metric-card-alert) {
+  color: var(--paper-danger) !important;
+  background: var(--paper-danger-soft) !important;
+  border-color: #ddb8b3 !important;
+}
+body.tender-paper :is(.warning, .is-warning, [data-state="partial"], .tender-status--warning) {
+  color: #7e5b22 !important;
+  background: var(--paper-ochre-soft) !important;
+  border-color: #dfc899 !important;
+}
+body.tender-paper :is(.success, .is-success, [data-state="ready"], .tender-status--success) {
+  color: var(--paper-olive-strong) !important;
+  background: var(--paper-olive-soft) !important;
+  border-color: #c8d3b2 !important;
+}
+body.tender-paper :is(table, .table, .data-table) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is(th, td) { border-color: var(--paper-line) !important; }
+body.tender-paper th { color: var(--paper-ink) !important; background: var(--paper-surface-soft) !important; }
+body.tender-paper tr:hover td { background: #f8f6ef !important; }
+body.tender-paper :is(dialog, .dialog, .modal, .drawer, .tender-account-menu, .dropdown-menu, .privacy-panel) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow) !important;
+}
+body.tender-paper :is(pre, code, kbd, samp) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface-muted) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper :is(pre, .code-block) { border: 1px solid var(--paper-line) !important; border-radius: 12px; }
+body.tender-paper :is(.table-wrap, .table-shell, .chart-panel, .sessions-panel) {
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper svg text { font-family: var(--paper-font-sans); }
+body.tender-paper .kf-left, body.tender-paper .kf-right { background: var(--paper-surface) !important; }
+body.tender-paper .kf-graph-head { background: var(--paper-surface) !important; color: var(--paper-ink) !important; }
+body.tender-paper .kf-graph-tools button { background: var(--paper-surface-soft) !important; color: #526058 !important; border-color: var(--paper-line) !important; }
+body.tender-paper .kf-graph-stage { background: linear-gradient(rgba(96, 124, 108, .085) 1px, transparent 1px), linear-gradient(90deg, rgba(96, 124, 108, .085) 1px, transparent 1px), radial-gradient(circle at 50% 60%, rgba(182, 207, 190, .3), transparent 48%), linear-gradient(180deg, #fffdf8, #f4f1e9) !important; background-size: 26px 26px, 26px 26px, auto, auto !important; }
+body.tender-paper .kf-graph-status { color: var(--paper-ink) !important; background: rgba(255, 253, 248, .94) !important; border-color: var(--paper-line) !important; }
+body.tender-paper .kf-legend { color: var(--paper-muted) !important; background: var(--paper-surface) !important; border-color: var(--paper-line) !important; }
+body.tender-paper .kf-node .node-label { fill: var(--paper-ink-strong) !important; stroke: var(--paper-surface) !important; }
+body.tender-paper .kf-node .node-meta { fill: #7d673a !important; stroke: var(--paper-surface) !important; }
+body.tender-paper .kf-edge { stroke: #8aa096 !important; opacity: .45 !important; }
+body.tender-paper .kf-edge.is-related { stroke: #b1883e !important; opacity: .92 !important; }
+body.tender-paper #graphViewport > polygon { fill: rgba(226, 234, 226, .42) !important; stroke: rgba(107, 132, 117, .24) !important; stroke-dasharray: 7 9 !important; }
+body.tender-paper :is(.ambient-page, .team-dashboard-page, .enterprise-page, .internal-page) { background-color: var(--paper-canvas) !important; }
+body.tender-paper :is(.docbar, .doc-footer, .top) {
+  color: var(--paper-ink) !important;
+  background: rgba(250, 247, 239, .97) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow-soft) !important;
+}
+body.tender-paper :is(.docbar, .doc-footer, .top) :is(a, span, nav, b, strong) {
+  color: var(--paper-muted) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper .docbar .home,
+body.tender-paper .docbar .primary-link,
+body.tender-paper .doc-footer a {
+  color: var(--paper-olive-strong) !important;
+}
+body.tender-paper .docbar .primary-link {
+  background: var(--paper-olive-soft) !important;
+}
+body.tender-paper aside {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow-soft) !important;
+}
+body.tender-paper aside :is(h1, h2, h3, h4, p, span, small, strong, b, a) { color: inherit !important; }
+body.tender-paper aside :is(p, small, .side-label, .side-boundary, .brand span) { color: var(--paper-muted) !important; }
+body.tender-paper aside .nav a { color: var(--paper-muted) !important; }
+body.tender-paper aside .nav a:hover,
+body.tender-paper aside .nav a:focus { color: var(--paper-olive-strong) !important; background: var(--paper-olive-soft) !important; outline-color: var(--paper-olive) !important; }
+body.tender-paper .tender-surface--internal,
+body.tender-paper .tender-surface[data-surface="internal"],
+body.tender-paper .ds-shell,
+body.tender-paper .ds-side {
+  --t-page: var(--paper-canvas);
+  --t-surface: var(--paper-surface);
+  --t-surface-raised: #fff;
+  --t-text: var(--paper-ink);
+  --t-text-muted: var(--paper-muted);
+  --t-line: var(--paper-line);
+  --t-primary: var(--paper-olive);
+  --t-primary-ink: #fff;
+  --t-accent-soft: var(--paper-olive-soft);
+  --t-success: var(--paper-olive);
+  --t-warning: var(--paper-ochre);
+  --t-warning-soft: var(--paper-ochre-soft);
+  --t-danger: var(--paper-danger);
+  --t-danger-soft: var(--paper-danger-soft);
+  --t-info: var(--paper-blue-gray);
+  --t-info-soft: var(--paper-blue-soft);
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper .ds-side :is(h1, h2, h3, p, span, small, strong, b, a),
+body.tender-paper .tender-surface--internal :is(h1, h2, h3, p, span, small, strong, b, a) { color: inherit !important; }
+body.tender-paper .tender-account .ta-avatar {
+  color: #fff !important;
+  background: var(--paper-olive) !important;
+}
+body.tender-paper :is(.rail, .signal-feed, .peek, .agent-node, .rooms, .side, .architecture-section, .evidence-section, .whitepaper-spotlight > a) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: var(--paper-shadow-soft) !important;
+}
+body.tender-paper :is(.rail, .signal-feed, .peek, .agent-node, .rooms, .side, .architecture-section, .evidence-section, .whitepaper-spotlight > a) :is(h1, h2, h3, h4, p, span, small, strong, b, a) {
+  color: inherit !important;
+}
+body.tender-paper :is(.rail, .signal-feed, .peek, .rooms, .side) p,
+body.tender-paper :is(.rail, .signal-feed, .peek, .rooms, .side) small { color: var(--paper-muted) !important; }
+body.tender-paper .arch-icon {
+  color: var(--paper-olive-strong) !important;
+  background: var(--paper-olive-soft) !important;
+  border-color: #cbd4ba !important;
+}
+body.tender-paper .toast {
+  color: var(--paper-ink) !important;
+  background: rgba(255, 253, 248, .98) !important;
+  border: 1px solid var(--paper-line) !important;
+  box-shadow: var(--paper-shadow) !important;
+}
+body.tender-paper .cognition-panel-link {
+  color: #fff !important;
+  background: var(--paper-olive) !important;
+  border: 1px solid var(--paper-olive) !important;
+}
+body.tender-paper.ambient-page .desktop-preview {
+  color: var(--paper-ink) !important;
+  border-color: var(--paper-line) !important;
+  background-color: var(--paper-surface-soft) !important;
+  background-image:
+    linear-gradient(rgba(96, 124, 108, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 124, 108, .075) 1px, transparent 1px),
+    radial-gradient(circle at 72% 18%, rgba(204, 219, 198, .45), transparent 26rem),
+    linear-gradient(145deg, #fffdf8 0%, #f5f1e7 62%, #ece7db 100%) !important;
+  background-size: 26px 26px, 26px 26px, auto, auto !important;
+  box-shadow: 0 20px 55px rgba(67, 62, 50, .11) !important;
+}
+body.tender-paper.ambient-page .mock-window {
+  color: var(--paper-ink) !important;
+  border-color: rgba(112, 124, 108, .24) !important;
+  background: rgba(255, 253, 248, .76) !important;
+  box-shadow: 0 10px 28px rgba(65, 61, 50, .07) !important;
+}
+body.tender-paper.ambient-page .mock-bar {
+  background: #f1ede3 !important;
+  border-bottom-color: rgba(112, 124, 108, .2) !important;
+}
+body.tender-paper.ambient-page .mock-lines {
+  background: repeating-linear-gradient(to bottom, rgba(90, 106, 59, .16) 0 2px, transparent 2px 18px) !important;
+  opacity: .72 !important;
+}
+body.tender-paper.ambient-page :is(.danmaku-card, .taskbar, .native-hint, .ambient-toolbar, .privacy-panel) {
+  color: var(--paper-ink) !important;
+  background: rgba(255, 253, 248, .97) !important;
+  border-color: var(--paper-line) !important;
+  box-shadow: 0 8px 24px rgba(67, 62, 50, .1) !important;
+}
+body.tender-paper.ambient-page .ambient-toolbar label,
+body.tender-paper.ambient-page .ambient-toolbar .position-save-state,
+body.tender-paper.ambient-page .native-hint,
+body.tender-paper.ambient-page .agent-orbits,
+body.tender-paper.ambient-page .queue-note {
+  color: var(--paper-muted) !important;
+}
+body.tender-paper.ambient-page :is(.ambient-toolbar select, .taskbar input) {
+  color: var(--paper-ink) !important;
+  background: #fffefa !important;
+  border-color: var(--paper-line-strong) !important;
+}
+body.tender-paper.tender-surface--consumer,
+body.tender-paper.tender-surface--enterprise,
+body.tender-paper.tender-surface--internal,
+body.tender-paper.team-dashboard-page {
+  --t-page: var(--paper-canvas);
+  --t-surface: var(--paper-surface);
+  --t-surface-raised: #fff;
+  --t-text: var(--paper-ink);
+  --t-text-muted: var(--paper-muted);
+  --t-line: var(--paper-line);
+  --t-primary: var(--paper-olive);
+  --t-primary-ink: #fff;
+  --t-accent-soft: var(--paper-olive-soft);
+  --t-success: var(--paper-olive);
+  --t-warning: var(--paper-ochre);
+  --t-warning-soft: var(--paper-ochre-soft);
+  --t-danger: var(--paper-danger);
+  --t-danger-soft: var(--paper-danger-soft);
+  --t-info: var(--paper-blue-gray);
+  --t-info-soft: var(--paper-blue-soft);
+}
+body.tender-paper :is(.team-status, .team-focus, .team-rail, .team-section-heading--sticky, .team-member, .team-group-card, .team-delivery) {
+  color: var(--paper-ink) !important;
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-line) !important;
+}
+body.tender-paper .team-status--ready { background: var(--paper-olive-soft) !important; color: var(--paper-olive-strong) !important; }
+body.tender-paper .team-status--blocked { background: var(--paper-danger-soft) !important; color: var(--paper-danger) !important; }
+body.tender-paper .team-focus { background: var(--paper-ochre-soft) !important; border-left-color: var(--paper-ochre) !important; }
+body.tender-paper img { max-width: 100%; }
+body.tender-paper hr { border-color: var(--paper-line) !important; }
+body.tender-paper [hidden] { display: none !important; }
+@media (max-width: 760px) {
+  body.tender-paper { background-size: auto, auto, 24px 24px, 24px 24px !important; }
+  body.tender-paper :is(.hero, .page-hero, .team-hero, .enterprise-hero, .internal-hero, .kf-hero) { border-radius: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.tender-paper *, body.tender-paper *::before, body.tender-paper *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

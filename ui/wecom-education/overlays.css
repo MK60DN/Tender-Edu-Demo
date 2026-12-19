@@ -1,0 +1,62 @@
+/* Tender Education · 企业微信第三方应用 DEMO · 抽屉、模态框与表单 */
+.wc-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 18px; background: rgba(28, 34, 29, .48); backdrop-filter: blur(3px); animation: wcFadeIn .16s ease; }
+.wc-overlay--drawer { place-items: stretch end; padding: 0; }
+.wc-modal { display: flex; flex-direction: column; width: min(560px, 100%); max-height: min(88vh, 860px); overflow: hidden; border: 1px solid var(--wc-line); border-radius: 20px; background: var(--wc-surface); box-shadow: 0 28px 80px rgba(20, 26, 21, .28); }
+.wc-modal--wide { width: min(760px, 100%); }
+.wc-modal__head, .wc-drawer__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--wc-line); }
+.wc-modal__head h2, .wc-drawer__head h2 { margin: 4px 0 0; font-family: var(--wc-font-serif); font-size: 21px; line-height: 1.25; }
+.wc-modal__body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px; }
+.wc-modal__foot, .wc-drawer__foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--wc-line); background: var(--wc-surface-soft); }
+.wc-drawer { display: flex; flex-direction: column; width: min(440px, 100vw); height: 100vh; overflow: hidden; border-left: 1px solid var(--wc-line); background: var(--wc-surface); box-shadow: -18px 0 60px rgba(20, 26, 21, .22); animation: wcDrawerIn .18s ease; }
+.wc-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px; }
+.wc-drawer-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+.wc-drawer-meta > div { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wc-drawer-block { margin-top: 12px; padding: 11px; border: 1px solid var(--wc-line); border-radius: 12px; background: var(--wc-surface-soft); }
+.wc-drawer-block h3 { display: flex; align-items: center; gap: 5px; margin: 0 0 5px; font-size: 12px; }
+.wc-drawer-block p { margin: 0; color: var(--wc-muted); font-size: 11px; line-height: 1.6; }
+.wc-drawer-block--agent { border-color: #cfd8bd; background: #f2f5ea; }
+.wc-drawer-actions { display: grid; gap: 8px; }
+.wc-delegate-row { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.wc-select { flex: 1; min-height: 34px; padding: 6px 8px; border: 1px solid var(--wc-line); border-radius: 9px; background: var(--wc-surface); font-size: 11px; }
+.wc-student-panel-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.wc-student-panel-head > div { flex: 1; display: flex; flex-direction: column; } .wc-student-panel-head b { font-size: 14px; } .wc-student-panel-head small { color: var(--wc-muted); font-size: 10px; }
+.wc-student-voice { margin: 8px 0 0; padding: 9px 11px; border-left: 3px solid var(--wc-ochre); border-radius: 0 9px 9px 0; background: var(--wc-surface-soft); font-size: 12px; line-height: 1.6; }
+.wc-evidence-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.wc-evidence-list li { display: flex; align-items: flex-start; gap: 6px; color: var(--wc-muted); font-size: 11px; line-height: 1.55; }
+.wc-evidence-list li .wc-icon { margin-top: 2px; color: var(--wc-olive); }
+.wc-report-preview { display: grid; gap: 9px; }
+.wc-report-preview__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
+.wc-report-preview__head h3 { margin: 4px 0 0; font-family: var(--wc-font-serif); font-size: 19px; }
+.wc-report-preview__confirm { display: flex; align-items: center; gap: 5px; color: var(--wc-olive-strong); font-size: 10px; }
+.wc-report-preview__summary { margin: 0; font-size: 12px; line-height: 1.65; font-weight: 600; }
+.wc-report-preview__sections { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wc-report-section { padding: 9px; border: 1px solid var(--wc-line); border-radius: 10px; background: var(--wc-surface-soft); }
+.wc-report-section h4 { margin: 0 0 3px; font-size: 11px; } .wc-report-section p { margin: 0; color: var(--wc-muted); font-size: 10px; line-height: 1.55; }
+.wc-report-preview__family { padding: 9px; border-radius: 10px; background: #f3f0e4; }
+.wc-report-preview__family > span { display: block; margin-bottom: 4px; color: var(--wc-olive-strong); font-size: 10px; font-weight: 800; }
+.wc-report-preview__family p { margin: 0; font-size: 11px; line-height: 1.55; }
+.wc-report-preview__sent { display: flex; align-items: center; gap: 5px; color: var(--wc-muted); font-size: 10px; }
+.wc-report-form { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--wc-line); }
+.wc-check-row { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; line-height: 1.45; }
+.wc-check-row input { margin-top: 2px; }
+.wc-field { display: flex; flex-direction: column; gap: 4px; } .wc-field > span { color: var(--wc-muted); font-size: 10px; font-weight: 700; }
+.wc-field textarea, .wc-field select, .wc-field input { width: 100%; padding: 8px 9px; border: 1px solid var(--wc-line); border-radius: 9px; background: var(--wc-surface); font-size: 11px; line-height: 1.5; resize: vertical; }
+.wc-form-note, .wc-modal-note { margin: 0; color: var(--wc-muted); font-size: 11px; line-height: 1.55; }
+.wc-form-note { display: flex; align-items: flex-start; gap: 5px; padding: 8px 9px; border-radius: 9px; background: var(--wc-surface-soft); }
+.wc-radio-group { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.wc-radio-group legend { margin-bottom: 5px; color: var(--wc-muted); font-size: 10px; font-weight: 700; }
+.wc-radio-group label { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.wc-uninstall-steps { display: grid; gap: 9px; }
+.wc-uninstall-steps > div { display: flex; gap: 9px; align-items: flex-start; }
+.wc-uninstall-steps > div > span { display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; background: var(--wc-olive-soft); color: var(--wc-olive-strong); font-size: 11px; font-weight: 800; }
+.wc-uninstall-steps b { font-size: 12px; } .wc-uninstall-steps p { margin: 3px 0 0; color: var(--wc-muted); font-size: 11px; line-height: 1.55; }
+.wc-kv-grid--modal { grid-template-columns: 1fr 1fr 1fr; }
+@keyframes wcFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wcDrawerIn { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@media (max-width: 760px) {
+  .wc-overlay { padding: 10px; } .wc-overlay--drawer { padding: 0; }
+  .wc-modal { max-height: 90vh; border-radius: 18px; } .wc-report-preview__sections { grid-template-columns: 1fr; }
+  .wc-drawer { width: 100vw; height: 88vh; align-self: end; border-left: 0; border-radius: 20px 20px 0 0; } .wc-kv-grid--modal { grid-template-columns: 1fr 1fr; }
+  .wc-modal__foot .wc-inline-actions, .wc-drawer__foot .wc-inline-actions { flex-direction: column; align-items: stretch; }
+  .wc-drawer__foot .wc-btn, .wc-modal__foot .wc-btn { width: 100%; }
+}
