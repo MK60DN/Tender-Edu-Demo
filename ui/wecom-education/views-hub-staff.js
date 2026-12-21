@@ -80,7 +80,7 @@
             '<div class="wc-hero__copy">' +
               '<div class="wc-eyebrow">ONE B-END SYSTEM · 3 ACCOUNTS · CLASS TOTAL TREE</div>' +
               '<h1>一个 B 端系统，<br><em>让全班每个学生都在课堂总树上。</em></h1>' +
-              '<p>班主任、学科老师、心理咨询师三种账号在同一个 B 端系统按权限工作，助教是同一系统内的任务权限。课堂时间线升级为全班参与的课堂总树：录音转文字 → AI 识别 → 教师确认，记录每个学生谁需要重复记忆、谁开花需要干预、谁已经结果；支持全手环 + 作业和低手环 + 作业两套方案。</p>' +
+              '<p>班主任、学科老师、心理咨询师三种账号在同一个 B 端系统按权限工作，助教是同一系统内的任务权限。课堂时间线升级为全班参与的课堂总树：外部录音/转写工具提供文本 → Tender 适配 → AI 识别 → 教师确认，记录每个学生谁需要重复记忆、谁开花需要干预、谁已经结果；支持全手环 + 作业和低手环 + 作业两套方案；Tender 不自研录音与 ASR。</p>' +
               '<div class="wc-hero__actions">' +
                 '<button type="button" class="wc-btn wc-btn--primary" data-action="navigate" data-surface="staff">进入同一个 B 端系统 ' + icon('arrow', 16) + '</button>' +
                 '<button type="button" class="wc-btn wc-btn--secondary" data-action="navigate" data-surface="deep" data-tab="forest">打开课堂总树展开工作区</button>' +
@@ -101,7 +101,7 @@
                   '<div class="wc-mock-phone__task"><span class="wc-live-dot"></span><div><b>课堂总树 · 全班在树上</b><small>需要重复记忆 / 开花需干预 / 结果</small></div></div>' +
                 '</div>' +
               '</div>' +
-              '<div class="wc-hero__stamp"><b>E0 · 可交互演示</b><span>真实企业微信授权、ASR/OCR 与家长微信通道待接入</span></div>' +
+              '<div class="wc-hero__stamp"><b>E0 · 可交互演示</b><span>真实企业微信授权、外部 ASR/OCR 与家长微信通道待接入</span></div>' +
             '</div>' +
           '</section>' +
 
@@ -139,7 +139,7 @@
                 '<li><b>进入同一个 B 端系统</b><span>切换班主任、学科老师、心理咨询师三种账号，查看不同权限；助教是任务权限。</span></li>' +
                 '<li><b>打开课堂总树</b><span>在上课状态查看全班四态：未点亮、需要重复记忆、开花需干预、结果。</span></li>' +
                 '<li><b>切换两套采集方案</b><span>全手环 + 作业 / 低手环 + 作业；HRV/ECG 只进入独立情绪通道。</span></li>' +
-                '<li><b>推进时间线并确认候选</b><span>录音转文字 → AI 候选 → 教师确认 → 总树更新。</span></li>' +
+                '<li><b>推进时间线并确认候选</b><span>外部文本 → AI 候选 → 教师确认 → 总树更新。</span></li>' +
                 '<li><b>作业回流同一棵树</b><span>作业批改确认后回到相同学生与知识点。</span></li>' +
                 '<li><b>家长反馈与校级治理</b><span>教师确认后发送家长微信端；校级在独立治理控制台审批与审计。</span></li>' +
               '</ol>' +
@@ -190,7 +190,7 @@
     return '' +
       '<div class="wc-stack">' +
         '<section class="wc-welcome-card">' +
-          '<div><span class="wc-eyebrow">' + esc(data.school.week) + ' · ' + esc(data.school.className) + '</span><h2>' + esc(role.name) + '，今天先处理这 ' + counts.all + ' 件事</h2><p>天使只生成候选，确认权在你；原始录音与对话不会直接进入家长报告。</p></div>' +
+          '<div><span class="wc-eyebrow">' + esc(data.school.week) + ' · ' + esc(data.school.className) + '</span><h2>' + esc(role.name) + '，今天先处理这 ' + counts.all + ' 件事</h2><p>天使只生成候选，确认权在你；外部原始音频与对话不会直接进入家长报告。</p></div>' +
           '<div class="wc-welcome-card__badge">' + v.avatar(role.initial, 'olive') + '<div><b>' + esc(role.label) + '</b><small>' + esc(role.scope) + '</small></div></div>' +
         '</section>' +
         '<div class="wc-stat-grid">' +
@@ -308,7 +308,7 @@
       '<div class="wc-stack">' +
         '<section class="wc-card wc-lesson-card">' +
           '<div class="wc-card__head"><div><span class="wc-eyebrow">课堂总树 · 一堂课一个 SceneRun</span><h2>' + esc(lesson.title) + '</h2><p class="wc-muted">' + esc(lesson.className) + ' · 授课教师 ' + esc(lesson.teacher) + '（Human Metameta）</p></div>' +
-            '<span class="wc-live-pill ' + (lesson.running ? 'is-live' : 'is-paused') + '">' + (lesson.running ? '<i class="wc-live-dot"></i>模拟转写中' : '已暂停') + '</span></div>' +
+            '<span class="wc-live-pill ' + (lesson.running ? 'is-live' : 'is-paused') + '">' + (lesson.running ? '<i class="wc-live-dot"></i>外部文本演示中' : '已暂停') + '</span></div>' +
           '<div class="wc-lesson-meta">' +
             '<div><span>已进行</span><b>' + D.formatElapsed(lesson.elapsed) + '</b></div>' +
             '<div><span>当前阶段</span><b>' + esc(lesson.stages[lesson.stageIndex] || lesson.stages[0]) + '</b></div>' +
@@ -319,16 +319,16 @@
             return '<div class="wc-stepper__item ' + cls + '"><span>' + (i < lesson.stageIndex ? icon('check', 12) : (i + 1)) + '</span><b>' + esc(stage) + '</b></div>';
           }).join('') + '</div>' +
           '<div class="wc-inline-actions">' +
-            '<button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="advance-lesson">' + icon('play', 14) + ' 推进 10 秒课堂（模拟转写）</button>' +
+            '<button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="advance-lesson">' + icon('play', 14) + ' 推进外部文本（演示）</button>' +
             '<button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="toggle-lesson">' + icon(lesson.running ? 'pause' : 'play', 14) + (lesson.running ? ' 暂停采集' : ' 继续采集') + '</button>' +
           '</div>' +
-          '<p class="wc-small-note">录音转文字只生成本节课证据；AI 提出四态候选，教师确认后才更新总树；授权一次开启，可随时手动暂停。</p>' +
+          '<p class="wc-small-note">外部文本只生成本节课证据；Tender 不自研录音与 ASR；AI 提出四态候选，教师确认后才更新总树；授权一次开启，可随时手动暂停。</p>' +
         '</section>' +
 
         renderClassTotalTree(state) +
 
         '<section class="wc-card">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">CLASS TIMELINE · 录音 → ASR → AI 候选 → 教师确认</span><h3>课堂时间线</h3></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">CLASS TIMELINE · 外部文本 → 适配 → AI 候选 → 教师确认</span><h3>课堂时间线</h3></div>' +
             '<button type="button" class="wc-text-link" data-action="open-deep" data-tab="timeline">展开完整总树与时间线 ' + icon('arrow', 14) + '</button></div>' +
           '<div class="wc-transcript-list">' + recent.map(function (seg) {
             return '<div class="wc-transcript"><time>' + esc(seg.time) + '</time><div><div class="wc-transcript__who"><b>' + esc(seg.speaker) + '</b><span>' + esc(seg.role) + '</span>' + (seg.studentId ? '<button type="button" class="wc-mini-link" data-action="open-student" data-id="' + esc(seg.studentId) + '">查看学生面板</button>' : '') + '</div><p>' + esc(seg.text) + '</p><div class="wc-transcript__tags">' + v.badge(v.kpName(seg.kpId), 'olive') + (seg.aiHint ? v.badge(seg.aiHint, 'blue') : '') + (seg.emotionHint ? v.badge(seg.emotionHint, 'ochre') : '') + '</div></div></div>';
@@ -425,7 +425,7 @@
     return '' +
       '<div class="wc-stack">' +
         '<section class="wc-card wc-parent-hero">' +
-          '<span class="wc-eyebrow">家长反馈 · 教师确认后的汇总</span><h2>先确认，再发送</h2><p>这里只发送老师确认后的摘要。原始录音、其他学生、AI 未确认候选都不会出现在家长微信端。</p>' +
+          '<span class="wc-eyebrow">家长反馈 · 教师确认后的汇总</span><h2>先确认，再发送</h2><p>这里只发送老师确认后的摘要。外部原始音频、其他学生、AI 未确认候选都不会出现在家长微信端。</p>' +
           '<div class="wc-inline-actions"><button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="navigate" data-surface="parent" data-student="s_lin">打开家长微信端预览 ' + icon('external', 14) + '</button><span class="wc-small-note">家长不需要安装企业微信</span></div>' +
         '</section>' +
         '<div class="wc-report-list">' + reports.map(function (report) {

@@ -196,7 +196,7 @@
           '</section>' +
         '</div>' +
         '<div class="wc-school-grid wc-school-grid--even">' +
-          '<section class="wc-card"><div class="wc-card__head"><div><span class="wc-eyebrow">DATA GOVERNANCE</span><h3>数据与隐私规则</h3></div></div><ul class="wc-evidence-list"><li>' + icon('check', 14) + '<span>通讯录只同步最小必要字段；不同学校租户隔离。</span></li><li>' + icon('check', 14) + '<span>校级默认只读聚合并保留审计；下钻需要事由、范围与期限。</span></li><li>' + icon('check', 14) + '<span>家长只接收教师确认后的报告，原始录音与其他学生不进入家长端。</span></li><li>' + icon('check', 14) + '<span>解除安装后停止同步与消息发送，按合同进入保留或删除流程。</span></li></ul></section>' +
+          '<section class="wc-card"><div class="wc-card__head"><div><span class="wc-eyebrow">DATA GOVERNANCE</span><h3>数据与隐私规则</h3></div></div><ul class="wc-evidence-list"><li>' + icon('check', 14) + '<span>通讯录只同步最小必要字段；不同学校租户隔离。</span></li><li>' + icon('check', 14) + '<span>校级默认只读聚合并保留审计；下钻需要事由、范围与期限。</span></li><li>' + icon('check', 14) + '<span>家长只接收教师确认后的报告，外部原始音频与其他学生不进入家长端。</span></li><li>' + icon('check', 14) + '<span>解除安装后停止同步与消息发送，按合同进入保留或删除流程。</span></li></ul></section>' +
           '<section class="wc-card"><div class="wc-card__head"><div><span class="wc-eyebrow">EVENT LOG</span><h3>最近连接器事件</h3></div></div><div class="wc-event-list">' + connector.events.map(function (e) { return '<div class="wc-event"><time>' + esc(e.time) + '</time><div><b>' + esc(e.name) + '</b><small>' + esc(e.detail) + '</small></div></div>'; }).join('') + '</div></section>' +
         '</div>' +
       '</div>';
@@ -258,7 +258,7 @@
       '<div class="wc-card wc-parent-waiting">' +
         '<div class="wc-empty__icon">' + icon('clock', 24) + '</div>' +
         '<h2>' + esc(student.name) + ' 的本周报告正在等待班主任确认</h2>' +
-        '<p>班主任确认并发布后，报告才会出现在家长微信端。这里不会展示原始录音、其他学生或未确认的 AI 候选。</p>' +
+        '<p>班主任确认并发布后，报告才会出现在家长微信端。这里不会展示外部原始音频、其他学生或未确认的 AI 候选。</p>' +
         '<div class="wc-waiting-note"><span>' + icon('shield', 15) + '</span><span>家长只能看到本人子女、经教师确认后的摘要。</span></div>' +
       '</div>';
   }

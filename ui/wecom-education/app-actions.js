@@ -8,7 +8,7 @@
   function advanceLesson() {
     var lesson = A.state.data.lesson;
     if (!lesson.nextSegments || !lesson.nextSegments.length) {
-      A.toast('演示转写已到末尾；可重置演示数据重新体验。', 'info');
+      A.toast('外部文本演示已到末尾；可重置演示数据重新体验。', 'info');
       return;
     }
     var seg = lesson.nextSegments.shift();
@@ -27,21 +27,21 @@
           var match = seg.emotionHint.match(/置信度\s*([0-9.]+)/);
           var confidence = match ? parseFloat(match[1]) : student.emotion.confidence;
           var tone = (label === '专注' || label === '自信') ? 'confident' : (label === '平稳' ? 'calm' : (label === '负荷偏高' ? 'low' : (label === '困惑' ? 'confused' : 'tense')));
-          student.emotion = { label: label, tone: tone, confidence: confidence, note: '来自最新课堂转写的学习情境线索；仅作为待教师确认的假设。' };
+          student.emotion = { label: label, tone: tone, confidence: confidence, note: '来自最新外部文本的学习情境线索；仅作为待教师确认的假设。' };
         }
       }
     }
-    A.addAudit('追加课堂转写', seg.speaker + ' · ' + seg.time, '自动关联知识点：' + v.kpName(seg.kpId));
+    A.addAudit('追加外部文本', seg.speaker + ' · ' + seg.time, '自动关联知识点：' + v.kpName(seg.kpId));
     A.saveData();
     A.render({ keepScroll: true });
-    A.toast('已追加 1 段模拟转写（' + seg.speaker + ' · ' + seg.time + '）', 'ok');
+    A.toast('已追加 1 段外部文本（演示）（' + seg.speaker + ' · ' + seg.time + '）', 'ok');
   }
 
   function toggleLesson() {
     A.state.data.lesson.running = !A.state.data.lesson.running;
     A.saveData();
     A.render({ keepScroll: true });
-    A.toast(A.state.data.lesson.running ? '已继续模拟转写。' : '已暂停采集；当前课堂授权暂停。', 'info');
+    A.toast(A.state.data.lesson.running ? '已继续外部文本演示。' : '已暂停接入；当前课堂授权暂停。', 'info');
   }
 
   function checkBlooms() {

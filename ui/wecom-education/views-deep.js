@@ -62,8 +62,8 @@
     return '' +
       '<div class="wc-deep-grid wc-deep-grid--timeline">' +
         '<section class="wc-card wc-deep-transcript">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">ASR TIMELINE · 演示转写</span><h2>' + esc(lesson.title) + '</h2><p class="wc-muted">' + esc(lesson.className) + ' · ' + esc(lesson.teacher) + ' · 已进行 ' + D.formatElapsed(lesson.elapsed) + '</p></div>' +
-            '<div class="wc-inline-actions"><button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="advance-lesson">' + icon('play', 14) + ' 推进转写</button><button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="toggle-lesson">' + icon(lesson.running ? 'pause' : 'play', 14) + (lesson.running ? '暂停' : '继续') + '</button></div></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">EXTERNAL TEXT TIMELINE · 外部文本（演示）</span><h2>' + esc(lesson.title) + '</h2><p class="wc-muted">' + esc(lesson.className) + ' · ' + esc(lesson.teacher) + ' · 已进行 ' + D.formatElapsed(lesson.elapsed) + '</p></div>' +
+            '<div class="wc-inline-actions"><button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="advance-lesson">' + icon('play', 14) + ' 推进外部文本</button><button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="toggle-lesson">' + icon(lesson.running ? 'pause' : 'play', 14) + (lesson.running ? '暂停' : '继续') + '</button></div></div>' +
           '<div class="wc-timeline-list">' + lesson.segments.map(function (seg, index) {
             var isCurrent = seg.studentId && seg.studentId === student.id;
             return '<article class="wc-timeline-item ' + (isCurrent ? 'is-highlight' : '') + '">' +
@@ -74,7 +74,7 @@
               '</div>' +
             '</article>';
           }).join('') + '</div>' +
-          (lesson.segments.length >= 9 ? '<p class="wc-small-note">演示转写队列已到末尾；可重置演示数据重新体验。</p>' : '') +
+          (lesson.segments.length >= 9 ? '<p class="wc-small-note">外部文本演示队列已到末尾；可重置演示数据重新体验。</p>' : '') +
         '</section>' +
         '<aside class="wc-deep-side">' +
           '<section class="wc-card">' +
@@ -83,7 +83,7 @@
               var cls = i < lesson.stageIndex ? 'is-done' : i === lesson.stageIndex ? 'is-active' : '';
               return '<div class="wc-stepper__item ' + cls + '"><span>' + (i < lesson.stageIndex ? icon('check', 12) : (i + 1)) + '</span><b>' + esc(stage) + '</b></div>';
             }).join('') + '</div>' +
-            '<div class="wc-mini-stats"><div><b>' + bloomStudents.length + '</b><span>开花需干预</span></div><div><b>' + lesson.segments.length + '</b><span>已转写片段</span></div><div><b>0</b><span>自动提交结论</span></div></div>' +
+            '<div class="wc-mini-stats"><div><b>' + bloomStudents.length + '</b><span>开花需干预</span></div><div><b>' + lesson.segments.length + '</b><span>外部文本片段</span></div><div><b>0</b><span>自动提交结论</span></div></div>' +
           '</section>' +
           '<section class="wc-card">' +
             '<div class="wc-card__head"><div><span class="wc-eyebrow">STUDENT SYSTEM PANEL</span><h3>' + esc(student.name) + ' 的系统面板</h3></div><button type="button" class="wc-icon-btn" data-action="open-student" data-id="' + esc(student.id) + '" aria-label="展开学生面板">' + icon('external', 16) + '</button></div>' +

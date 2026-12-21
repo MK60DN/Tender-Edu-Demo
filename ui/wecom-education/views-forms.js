@@ -52,7 +52,7 @@
     var wristbandBlock = '<div class="wc-drawer-block"><h3>手环与情绪通道 · ' + esc(scheme.short) + '</h3>' +
       (band
         ? '<p><b>' + esc(band.type) + '</b> · ' + esc(band.summary) + ' · 信号质量 ' + esc(band.quality === 'good' ? '良好' : '一般') + '</p><span class="wc-small-note">HRV/ECG 只进入情绪/负荷通道，不进入认知坐标，不做临床诊断。</span>'
-        : '<p>本课未佩戴手环，显示“无生理通道证据”。</p><span class="wc-small-note">低手环方案不推断、不补值；认知状态仍由 ASR、教师观察和作业决定。</span>') +
+        : '<p>本课未佩戴手环，显示“无生理通道证据”。</p><span class="wc-small-note">低手环方案不推断、不补值；认知状态仍由外部文本、教师观察和作业决定。</span>') +
       '</div>';
     return v.drawer({
       kicker: '学生系统面板 · 教师确认后查看',
@@ -105,7 +105,7 @@
         '<form class="wc-report-form" data-action="submit-report" data-student="' + esc(report.studentId) + '">' +
           '<label class="wc-check-row"><input type="checkbox" name="includeEmotion" ' + (report.includeEmotion !== false ? 'checked' : '') + ' /> <span>包含教师已确认的情绪支持摘要</span></label>' +
           '<label class="wc-field"><span>班主任备注（会显示在家长端）</span><textarea name="note" rows="3">' + esc(report.note) + '</textarea></label>' +
-          '<div class="wc-form-note">' + icon('lock', 14) + ' 只发送教师确认后的汇总；不包含原始录音、其他学生和 AI 未确认候选。</div>' +
+          '<div class="wc-form-note">' + icon('lock', 14) + ' 只发送教师确认后的汇总；不包含外部原始音频、其他学生和 AI 未确认候选。</div>' +
           '<div class="wc-inline-actions"><button type="submit" class="wc-btn wc-btn--primary wc-btn--block">' + icon('send', 15) + ' 确认并发送到家长微信端</button><button type="button" class="wc-btn wc-btn--secondary wc-btn--block" data-action="navigate" data-surface="parent" data-student="' + esc(report.studentId) + '">打开家长微信端预览</button></div>' +
         '</form>';
     } else {
