@@ -46,13 +46,13 @@
     var summary = v.stageSummary(student);
     var bloomKp = D.KNOWLEDGE_POINTS.find(function (kp) { return student.knowledge[kp.id] === 'bloom'; }) || D.KNOWLEDGE_POINTS.find(function (kp) { return student.knowledge[kp.id] === 'repeat'; });
     var kpId = bloomKp ? bloomKp.id : 'kp_mono';
-    var schemeId = data.meta.collectionScheme || 'full';
-    var scheme = (data.schemes || []).find(function (s) { return s.id === schemeId; }) || { short: '全手环 + 作业', label: '全手环方案 + 作业方案' };
-    var band = student.wristband ? (schemeId === 'full' ? student.wristband.full : student.wristband.low) : null;
+    var schemeId = data.meta.collectionScheme || 'baseline';
+    var scheme = (data.schemes || []).find(function (s) { return s.id === schemeId; }) || { short: '全班基线 · 文本 + 作业', label: '全班基线：外部文本 + 作业' };
+    var band = (schemeId === 'one2one' && student.wristband) ? student.wristband.low : null;
     var wristbandBlock = '<div class="wc-drawer-block"><h3>手环与情绪通道 · ' + esc(scheme.short) + '</h3>' +
       (band
         ? '<p><b>' + esc(band.type) + '</b> · ' + esc(band.summary) + ' · 信号质量 ' + esc(band.quality === 'good' ? '良好' : '一般') + '</p><span class="wc-small-note">HRV/ECG 只进入情绪/负荷通道，不进入认知坐标，不做临床诊断。</span>'
-        : '<p>本课未佩戴手环，显示“无生理通道证据”。</p><span class="wc-small-note">低手环方案不推断、不补值；认知状态仍由外部文本、教师观察和作业决定。</span>') +
+        : '<p>本课未佩戴手环，显示“无生理通道证据”。</p><span class="wc-small-note">不是全班佩戴；不推断、不补值；认知状态仍由外部文本、教师观察和作业决定。</span>') +
       '</div>';
     return v.drawer({
       kicker: '学生系统面板 · 教师确认后查看',

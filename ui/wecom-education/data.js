@@ -66,14 +66,14 @@
 
   var SCHEMES = [
     {
-      id: 'full', short: '全手环 + 作业', label: '全手环方案 + 作业方案',
-      note: '全班 1:1 佩戴，HRV/ECG 可选',
-      summary: '全班每名学生佩戴手环，提供 HRV 或 ECG 情绪/负荷摘要；作业与课堂总树同步回流。'
+      id: 'baseline', short: '全班基线 · 文本 + 作业', label: '全班基线：外部文本 + 作业',
+      note: '全班默认，不依赖手环',
+      summary: '全班默认基线：课堂外部文本 + 课后作业 + 教师观察；不要求佩戴手环，手环不是班级标配。'
     },
     {
-      id: 'low', short: '低手环 + 作业', label: '低手环方案 + 作业方案',
-      note: '有限手环池，按重点/轮换佩戴',
-      summary: '有限手环覆盖，外部文本、教师观察和作业为主要证据；未佩戴学生显示无生理通道证据，不推断、不补值。'
+      id: 'one2one', short: '个体增强 · 一对一手环', label: '个体一对一增强：按需手环',
+      note: '少数学生，按授权一对一',
+      summary: '在基线之上，只对少数需要重点情绪/负荷支持的学生，在一对一、授权、限时场景中按需使用外部手环；只进入情绪通道，不推断其他学生。'
     }
   ];
 
@@ -81,7 +81,7 @@
     meta: {
       version: 1,
       generatedAt: '2026-12-19 09:45',
-      collectionScheme: 'full',
+      collectionScheme: 'baseline',
       demoNotice: 'DEMO · 所有学校、教师、学生、外部文本和作业均为演示数据；真实企业微信授权、通讯录同步、消息发送、外部 ASR/OCR 与家长微信通道尚未接入；Tender 不自研录音与 ASR。'
     },
     school: {

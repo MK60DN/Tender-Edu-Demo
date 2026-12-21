@@ -130,8 +130,8 @@
 .wc-scheme-btn.is-active b { color: var(--wc-olive-strong); }
 .wc-band-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 9px; padding: 8px 10px; border-radius: 11px; font-size: 10px; line-height: 1.55; }
 .wc-band-note .wc-icon { margin-top: 1px; }
-.wc-band-note.is-full { background: #edf3e4; color: var(--wc-olive-strong); }
-.wc-band-note.is-low { background: var(--wc-ochre-soft); color: #6d5227; }
+.wc-band-note.is-baseline { background: #edf3e4; color: var(--wc-olive-strong); }
+.wc-band-note.is-one2one { background: var(--wc-ochre-soft); color: #6d5227; }
 .wc-total-tree { position: relative; margin-top: 10px; padding: 10px; border: 1px solid var(--wc-line); border-radius: 16px; background: linear-gradient(180deg, #fbf9f1, #f3efe4); overflow: hidden; }
 .wc-total-tree__art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .65; }
 .wc-total-tree__legend { position: relative; display: flex; flex-wrap: wrap; gap: 5px 11px; margin-bottom: 8px; color: var(--wc-muted); font-size: 9px; }

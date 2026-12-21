@@ -80,7 +80,7 @@
             '<div class="wc-hero__copy">' +
               '<div class="wc-eyebrow">ONE B-END SYSTEM · 3 ACCOUNTS · CLASS TOTAL TREE</div>' +
               '<h1>一个 B 端系统，<br><em>让全班每个学生都在课堂总树上。</em></h1>' +
-              '<p>班主任、学科老师、心理咨询师三种账号在同一个 B 端系统按权限工作，助教是同一系统内的任务权限。课堂时间线升级为全班参与的课堂总树：外部录音/转写工具提供文本 → Tender 适配 → AI 识别 → 教师确认，记录每个学生谁需要重复记忆、谁开花需要干预、谁已经结果；支持全手环 + 作业和低手环 + 作业两套方案；Tender 不自研录音与 ASR。</p>' +
+              '<p>班主任、学科老师、心理咨询师三种账号在同一个 B 端系统按权限工作，助教是同一系统内的任务权限。课堂时间线升级为全班参与的课堂总树：外部录音/转写工具提供文本 → Tender 适配 → AI 识别 → 教师确认，记录每个学生谁需要重复记忆、谁开花需要干预、谁已经结果；全班默认采用“全班基线（外部文本 + 作业）”，手环只对少数需要重点情绪/负荷支持的学生按需一对一增强；Tender 不自研录音与 ASR。</p>' +
               '<div class="wc-hero__actions">' +
                 '<button type="button" class="wc-btn wc-btn--primary" data-action="navigate" data-surface="staff">进入同一个 B 端系统 ' + icon('arrow', 16) + '</button>' +
                 '<button type="button" class="wc-btn wc-btn--secondary" data-action="navigate" data-surface="deep" data-tab="forest">打开课堂总树展开工作区</button>' +
@@ -138,7 +138,7 @@
               '<ol class="wc-steps">' +
                 '<li><b>进入同一个 B 端系统</b><span>切换班主任、学科老师、心理咨询师三种账号，查看不同权限；助教是任务权限。</span></li>' +
                 '<li><b>打开课堂总树</b><span>在上课状态查看全班四态：未点亮、需要重复记忆、开花需干预、结果。</span></li>' +
-                '<li><b>切换两套采集方案</b><span>全手环 + 作业 / 低手环 + 作业；HRV/ECG 只进入独立情绪通道。</span></li>' +
+                '<li><b>切换采集层</b><span>全班基线（外部文本 + 作业）/ 个体一对一增强（按需手环）；HRV/ECG 只进入独立情绪通道。</span></li>' +
                 '<li><b>推进时间线并确认候选</b><span>外部文本 → AI 候选 → 教师确认 → 总树更新。</span></li>' +
                 '<li><b>作业回流同一棵树</b><span>作业批改确认后回到相同学生与知识点。</span></li>' +
                 '<li><b>家长反馈与校级治理</b><span>教师确认后发送家长微信端；校级在独立治理控制台审批与审计。</span></li>' +
@@ -225,20 +225,20 @@
   }
 
   function wristbandFor(student, schemeId) {
-    if (!student.wristband) return null;
-    return schemeId === 'full' ? student.wristband.full : student.wristband.low;
+    if (!student.wristband || schemeId !== 'one2one') return null;
+    return student.wristband.low;
   }
 
   function renderClassTotalTree(state) {
     var data = state.data;
-    var schemeId = data.meta.collectionScheme || 'full';
+    var schemeId = data.meta.collectionScheme || 'baseline';
     var schemes = data.schemes || [];
-    var scheme = schemes.find(function (s) { return s.id === schemeId; }) || schemes[0] || { id: 'full', short: '全手环 + 作业', label: '全手环方案 + 作业方案', note: '', summary: '' };
+    var scheme = schemes.find(function (s) { return s.id === schemeId; }) || schemes[0] || { id: 'baseline', short: '全班基线 · 文本 + 作业', label: '全班基线：外部文本 + 作业', note: '', summary: '' };
     var covered = (data.students || []).filter(function (s) { return !!wristbandFor(s, schemeId); });
     var coveredNames = covered.map(function (s) { return s.name; }).join('、');
-    var bandNote = schemeId === 'full'
-      ? '全手环方案：全班 ' + covered.length + '/' + data.students.length + ' 人佩戴；HRV/ECG 只进入情绪通道，不进入认知坐标。'
-      : '低手环方案：本节 ' + covered.length + '/' + data.students.length + ' 人佩戴（' + (coveredNames || '无') + '）；其余学生显示“无生理通道证据”，不推断、不补值。';
+    var bandNote = schemeId === 'one2one'
+      ? '个体一对一增强：本节 ' + covered.length + '/' + data.students.length + ' 人经授权一对一佩戴（' + (coveredNames || '无') + '）；只进入情绪通道，其余学生不推断、不补值。'
+      : '全班基线：外部文本 + 作业，覆盖全班 ' + data.students.length + ' 人；本课不要求佩戴手环，未佩戴学生显示“无生理通道证据”。';
     var labels = { unlit: '未点亮', repeat: '需要重复记忆', bloom: '开花需干预', fruit: '结果' };
     var nodes = D.KNOWLEDGE_POINTS.map(function (kp) {
       var groups = studentsByStage(data, kp.id);
@@ -272,7 +272,7 @@
         '<div class="wc-scheme-switch" role="tablist" aria-label="采集方案">' + schemes.map(function (s) {
           return '<button type="button" class="wc-scheme-btn ' + (s.id === schemeId ? 'is-active' : '') + '" data-action="select-scheme" data-scheme="' + esc(s.id) + '" role="tab" aria-selected="' + (s.id === schemeId) + '"><b>' + esc(s.short) + '</b><small>' + esc(s.note) + '</small></button>';
         }).join('') + '</div>' +
-        '<div class="wc-band-note ' + (schemeId === 'full' ? 'is-full' : 'is-low') + '">' + icon('activity', 15) + '<span>' + esc(bandNote) + '</span></div>' +
+        '<div class="wc-band-note ' + (schemeId === 'one2one' ? 'is-one2one' : 'is-baseline') + '">' + icon('activity', 15) + '<span>' + esc(bandNote) + '</span></div>' +
         '<div class="wc-total-tree">' +
           '<svg class="wc-total-tree__art" viewBox="0 0 360 300" aria-hidden="true"><circle cx="180" cy="120" r="118" fill="#edf1e5"/><circle cx="112" cy="152" r="72" fill="#f1eee3"/><circle cx="250" cy="150" r="76" fill="#efece0"/><path d="M180 288 C176 246 180 224 180 190" fill="none" stroke="#c9c4b4" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M180 220 C142 200 112 178 96 148" fill="none" stroke="#c9c4b4" stroke-width="7" stroke-linecap="round" opacity=".45"/><path d="M180 220 C218 200 248 178 264 148" fill="none" stroke="#c9c4b4" stroke-width="7" stroke-linecap="round" opacity=".45"/><circle cx="180" cy="112" r="70" fill="#f6f2e7" opacity=".9"/></svg>' +
           '<div class="wc-total-tree__legend">' + ['unlit', 'repeat', 'bloom', 'fruit'].map(function (st) { return '<span><i class="wc-dot wc-dot--' + st + '"></i>' + labels[st] + '</span>'; }).join('') + '</div>' +
