@@ -6,7 +6,7 @@
   var esc = v.esc;
 
   var STORAGE_KEY = 'tender_wecom_demo_v1';
-  var STORAGE_VERSION = 1;
+  var STORAGE_VERSION = 2;
   var toastTimer = null;
 
   function defaultUI() {

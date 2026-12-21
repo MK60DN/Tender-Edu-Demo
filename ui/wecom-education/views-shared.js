@@ -157,7 +157,7 @@
   }
 
   function stageSummary(student) {
-    var counts = { fruit: 0, bloom: 0, unlit: 0 };
+    var counts = { fruit: 0, bloom: 0, repeat: 0, unlit: 0 };
     D.KNOWLEDGE_POINTS.forEach(function (kp) {
       var stage = (student.knowledge && student.knowledge[kp.id]) || 'unlit';
       counts[stage] = (counts[stage] || 0) + 1;

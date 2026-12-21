@@ -34,7 +34,7 @@
         '<div class="wc-drawer-actions">' +
           (task.status !== 'done' ? '<button type="button" class="wc-btn wc-btn--primary wc-btn--block" data-action="toggle-task-done" data-id="' + esc(task.id) + '">' + icon('check', 15) + ' 确认完成并写入证据链</button>' : '') +
           '<div class="wc-inline-actions">' +
-            '<button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="open-deep" data-tab="' + esc(deepTab) + '">进入深度工作台</button>' +
+            '<button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="open-deep" data-tab="' + esc(deepTab) + '">打开课堂总树展开工作区</button>' +
             (student ? '<button type="button" class="wc-btn wc-btn--ghost wc-btn--sm" data-action="open-student" data-id="' + esc(student.id) + '">学生系统面板</button>' : '') +
           '</div>' +
         '</div>'
@@ -44,15 +44,23 @@
   function studentOverlay(state, student) {
     var data = state.data;
     var summary = v.stageSummary(student);
-    var bloomKp = D.KNOWLEDGE_POINTS.find(function (kp) { return student.knowledge[kp.id] === 'bloom'; });
+    var bloomKp = D.KNOWLEDGE_POINTS.find(function (kp) { return student.knowledge[kp.id] === 'bloom'; }) || D.KNOWLEDGE_POINTS.find(function (kp) { return student.knowledge[kp.id] === 'repeat'; });
     var kpId = bloomKp ? bloomKp.id : 'kp_mono';
+    var schemeId = data.meta.collectionScheme || 'full';
+    var scheme = (data.schemes || []).find(function (s) { return s.id === schemeId; }) || { short: '全手环 + 作业', label: '全手环方案 + 作业方案' };
+    var band = student.wristband ? (schemeId === 'full' ? student.wristband.full : student.wristband.low) : null;
+    var wristbandBlock = '<div class="wc-drawer-block"><h3>手环与情绪通道 · ' + esc(scheme.short) + '</h3>' +
+      (band
+        ? '<p><b>' + esc(band.type) + '</b> · ' + esc(band.summary) + ' · 信号质量 ' + esc(band.quality === 'good' ? '良好' : '一般') + '</p><span class="wc-small-note">HRV/ECG 只进入情绪/负荷通道，不进入认知坐标，不做临床诊断。</span>'
+        : '<p>本课未佩戴手环，显示“无生理通道证据”。</p><span class="wc-small-note">低手环方案不推断、不补值；认知状态仍由 ASR、教师观察和作业决定。</span>') +
+      '</div>';
     return v.drawer({
       kicker: '学生系统面板 · 教师确认后查看',
       title: student.name + ' · ' + data.school.className,
       body: '' +
         '<div class="wc-student-panel-head">' + v.avatar(student.initial, student.tone) + '<div><b>' + esc(student.name) + '</b><small>更新于 ' + esc(student.updatedAt) + ' · ' + esc(student.support) + '</small></div>' + v.badge(student.support, student.supportTone || 'muted') + '</div>' +
         '<div class="wc-separate-channels">' +
-          '<div class="wc-channel-box"><span>认知通道</span><b>' + summary.fruit + ' 个结果 · ' + summary.bloom + ' 个开花</b><small>知识点状态独立记录</small></div>' +
+          '<div class="wc-channel-box"><span>认知通道</span><b>' + summary.fruit + ' 个结果 · ' + summary.bloom + ' 个开花 · ' + summary.repeat + ' 个需重复</b><small>知识点状态独立记录</small></div>' +
           '<div class="wc-channel-box"><span>情绪通道</span><b>' + esc(student.emotion.label) + '</b><small>置信度 ' + Math.round(student.emotion.confidence * 100) + '% · 学习情境线索</small></div>' +
         '</div>' +
         '<div class="wc-drawer-block"><h3>知识树位置</h3><div class="wc-kp-mini-grid">' + D.KNOWLEDGE_POINTS.map(function (kp) {
@@ -61,7 +69,8 @@
         }).join('') + '</div></div>' +
         '<div class="wc-drawer-block"><h3>教师确认证据</h3>' + v.evidenceList(student.evidence) + '</div>' +
         '<div class="wc-drawer-block"><h3>学生声音</h3><p class="wc-student-voice">' + esc(student.voice) + '</p></div>' +
-        '<div class="wc-drawer-block"><h3>情绪通道证据</h3><p>' + esc(student.emotion.note) + '</p><span class="wc-small-note">情绪是独立通道；当前只是待验证的学习情境线索，不是临床诊断。</span></div>',
+        '<div class="wc-drawer-block"><h3>情绪通道证据</h3><p>' + esc(student.emotion.note) + '</p><span class="wc-small-note">情绪是独立通道；当前只是待验证的学习情境线索，不是临床诊断。</span></div>' +
+        wristbandBlock,
       footer: '' +
         '<div class="wc-drawer-actions">' +
           '<div class="wc-inline-actions">' +

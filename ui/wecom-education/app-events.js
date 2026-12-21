@@ -35,6 +35,16 @@
         A.state.ui.taskFilter = d.filter || 'all';
         A.render({ keepScroll: true });
         break;
+      case 'select-scheme': {
+        var scheme = (A.state.data.schemes || []).find(function (s) { return s.id === d.scheme; });
+        if (scheme) {
+          A.state.data.meta.collectionScheme = scheme.id;
+          A.saveData();
+          A.render({ keepScroll: true });
+          A.toast('已切换为' + scheme.label + '（演示）', 'info');
+        }
+        break;
+      }
       case 'open-task': A.openOverlay('task', { id: d.id }); break;
       case 'open-student': A.openOverlay('student', { id: d.id }); break;
       case 'open-report': A.openOverlay('report', { studentId: d.student }); break;

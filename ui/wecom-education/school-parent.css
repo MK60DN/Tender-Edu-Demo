@@ -97,7 +97,7 @@
 .wc-parent-forest-hero h2, .wc-parent-psych-hero h2 { margin: 4px 0 5px; font-family: var(--wc-font-serif); font-size: 21px; }
 .wc-parent-forest-hero p, .wc-parent-psych-hero p { margin: 0; color: var(--wc-muted); font-size: 11px; line-height: 1.6; }
 .wc-parent-kp-card { border-left: 4px solid var(--wc-faint); }
-.wc-parent-kp-card--fruit { border-left-color: var(--wc-fruit); } .wc-parent-kp-card--bloom { border-left-color: var(--wc-flower); } .wc-parent-kp-card--unlit { border-left-color: #c9c6bd; }
+.wc-parent-kp-card--fruit { border-left-color: var(--wc-fruit); } .wc-parent-kp-card--repeat { border-left-color: var(--wc-repeat); } .wc-parent-kp-card--bloom { border-left-color: var(--wc-flower); } .wc-parent-kp-card--unlit { border-left-color: #c9c6bd; }
 .wc-parent-kp-card__head { display: flex; justify-content: space-between; gap: 8px; }
 .wc-parent-kp-card__head > div { display: flex; flex-direction: column; } .wc-parent-kp-card__head b { font-size: 13px; } .wc-parent-kp-card__head small { color: var(--wc-muted); font-size: 10px; }
 .wc-parent-kp-card p { margin: 7px 0; color: var(--wc-muted); font-size: 11px; line-height: 1.6; }

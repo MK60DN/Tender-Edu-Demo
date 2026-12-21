@@ -20,12 +20,12 @@
       scope: '高二年级', description: '在授权范围内提供支持与转介'
     },
     assistant: {
-      id: 'assistant', label: '助教任务负责人', name: '赵安然', initial: '赵',
-      scope: '学科支持队列', description: '处理学科讲评、批改候选与任务跟进'
+      id: 'assistant', label: '助教任务权限', name: '助教任务队列', initial: '助',
+      scope: '按任务授予 · 不是独立账号', description: '处理被派发的学科讲评、批改候选与复现任务'
     }
   };
 
-  var ROLE_ORDER = ['homeroom', 'subject', 'counselor', 'assistant'];
+  var ROLE_ORDER = ['homeroom', 'subject', 'counselor'];
 
   var KNOWLEDGE_POINTS = [
     { id: 'kp_limit', name: '导数定义', unit: '导数与函数单调性', short: '理解导数符号与函数变化的关系', order: 1 },
@@ -36,8 +36,9 @@
 
   var STAGE_META = {
     unlit: { label: '未点亮', tone: 'muted', order: 0, meaning: '尚未形成可确认的证据' },
-    bloom: { label: '开花', tone: 'flower', order: 1, meaning: '已出现可介入的问题或关键节点，需要最小支持' },
-    fruit: { label: '结果', tone: 'fruit', order: 2, meaning: '已经形成稳定理解，可迁移到新问题' }
+    repeat: { label: '需要重复记忆', tone: 'repeat', order: 1, meaning: '尚未稳定，需要一次短复现、间隔重复或次日最小验证' },
+    bloom: { label: '开花需干预', tone: 'flower', order: 2, meaning: '已出现明确卡点或误解，需要最小支持' },
+    fruit: { label: '结果', tone: 'fruit', order: 3, meaning: '已经形成稳定理解，可迁移到新问题' }
   };
 
   var TASK_TYPES = {
@@ -63,10 +64,24 @@
     receipt: { label: '家长已反馈', tone: 'mauve' }
   };
 
+  var SCHEMES = [
+    {
+      id: 'full', short: '全手环 + 作业', label: '全手环方案 + 作业方案',
+      note: '全班 1:1 佩戴，HRV/ECG 可选',
+      summary: '全班每名学生佩戴手环，提供 HRV 或 ECG 情绪/负荷摘要；作业与课堂总树同步回流。'
+    },
+    {
+      id: 'low', short: '低手环 + 作业', label: '低手环方案 + 作业方案',
+      note: '有限手环池，按重点/轮换佩戴',
+      summary: '有限手环覆盖，ASR、教师观察和作业为主要证据；未佩戴学生显示无生理通道证据，不推断、不补值。'
+    }
+  ];
+
   var SEED = {
     meta: {
       version: 1,
       generatedAt: '2026-12-19 09:45',
+      collectionScheme: 'full',
       demoNotice: 'DEMO · 所有学校、教师、学生、转写和作业均为演示数据；真实企业微信授权、通讯录同步、消息发送、ASR/OCR 与家长微信通道尚未接入。'
     },
     school: {
@@ -90,17 +105,17 @@
       stageIndex: 2,
       stages: ['开场定向', '讲解与追问', '引导练习', '独立迁移', '收束与验证'],
       segments: [
-        { id: 'seg_01', time: '00:02:10', speaker: '李明远', role: '老师', text: '我们先看导数的符号怎样决定函数的单调性。', kpId: 'kp_limit', studentId: '' },
-        { id: 'seg_02', time: '00:08:42', speaker: '林晨', role: '学生', text: '老师，分类讨论的时候我先看哪一项？', kpId: 'kp_mono', studentId: 's_lin', emotionHint: '紧张 · 置信度 0.72' },
-        { id: 'seg_03', time: '00:12:05', speaker: '许嘉木', role: '学生', text: '如果导数在区间内小于零，原函数就递减。', kpId: 'kp_param', studentId: 's_xu', emotionHint: '自信 · 置信度 0.80' },
-        { id: 'seg_04', time: '00:18:30', speaker: '周予安', role: '学生', text: '极值点是不是也可能是端点？', kpId: 'kp_extrema', studentId: 's_zhou', emotionHint: '困惑 · 置信度 0.69' },
+        { id: 'seg_01', time: '00:02:10', speaker: '李明远', role: '老师', text: '我们先看导数的符号怎样决定函数的单调性。', kpId: 'kp_limit', studentId: '', aiHint: '课堂指令 · 未归属学生' },
+        { id: 'seg_02', time: '00:08:42', speaker: '林晨', role: '学生', text: '老师，分类讨论的时候我先看哪一项？', kpId: 'kp_mono', studentId: 's_lin', emotionHint: '紧张 · 置信度 0.72', aiHint: '开花候选 · 单调区间 · 待教师确认' },
+        { id: 'seg_03', time: '00:12:05', speaker: '许嘉木', role: '学生', text: '如果导数在区间内小于零，原函数就递减。', kpId: 'kp_param', studentId: 's_xu', emotionHint: '自信 · 置信度 0.80', aiHint: '结果候选 · 含参讨论 · 待教师确认' },
+        { id: 'seg_04', time: '00:18:30', speaker: '周予安', role: '学生', text: '极值点是不是也可能是端点？', kpId: 'kp_extrema', studentId: 's_zhou', emotionHint: '困惑 · 置信度 0.69', aiHint: '开花候选 · 极值判定 · 待教师确认' },
         { id: 'seg_05', time: '00:25:14', speaker: '李明远', role: '老师', text: '做完练习的同学，把关键步骤写给同桌看。', kpId: 'kp_param', studentId: '' }
       ],
       nextSegments: [
-        { id: 'seg_06', time: '00:31:08', speaker: '沈星遥', role: '学生', text: '我先跳过最后一道，等会儿再写。', kpId: 'kp_mono', studentId: 's_shen', emotionHint: '负荷偏高 · 置信度 0.64' },
-        { id: 'seg_07', time: '00:34:16', speaker: '陈知夏', role: '学生', text: '端点代入以后，还要比较左右两侧吗？', kpId: 'kp_extrema', studentId: 's_chen', emotionHint: '平稳 · 置信度 0.74' },
+        { id: 'seg_06', time: '00:31:08', speaker: '沈星遥', role: '学生', text: '我先跳过最后一道，等会儿再写。', kpId: 'kp_mono', studentId: 's_shen', emotionHint: '负荷偏高 · 置信度 0.64', aiHint: '开花候选 · 单调区间 · 情绪通道独立' },
+        { id: 'seg_07', time: '00:34:16', speaker: '陈知夏', role: '学生', text: '端点代入以后，还要比较左右两侧吗？', kpId: 'kp_extrema', studentId: 's_chen', emotionHint: '平稳 · 置信度 0.74', aiHint: '需要重复记忆候选 · 极值判定 · 待教师确认' },
         { id: 'seg_08', time: '00:38:40', speaker: '李明远', role: '老师', text: '给大家一分钟，把刚才的错因写成一个可验证的句子。', kpId: 'kp_mono', studentId: '' },
-        { id: 'seg_09', time: '00:42:12', speaker: '林晨', role: '学生', text: '我知道要先看导数在区间内是否变号了。', kpId: 'kp_mono', studentId: 's_lin', emotionHint: '专注 · 置信度 0.78' }
+        { id: 'seg_09', time: '00:42:12', speaker: '林晨', role: '学生', text: '我知道要先看导数在区间内是否变号了。', kpId: 'kp_mono', studentId: 's_lin', emotionHint: '专注 · 置信度 0.78', aiHint: '结果候选 · 单调区间 · 待教师确认' }
       ]
     },
     students: [
@@ -111,24 +126,27 @@
         support: '等待学科支持', supportTone: 'flower',
         voice: '“我知道要分类，但不知道从哪一步开始。”',
         evidence: ['课堂 00:08:42：回答前停顿约 6 秒', '作业第 18 题：单调区间方向判断错误'],
+        wristband: { full: { type: 'HRV', summary: '相对自身基线略升高', quality: 'good' }, low: { type: 'HRV', summary: '相对自身基线略升高', quality: 'good' } },
         updatedAt: '09:42'
       },
       {
         id: 's_zhou', name: '周予安', initial: '周', tone: 'mauve',
-        knowledge: { kp_limit: 'fruit', kp_mono: 'unlit', kp_extrema: 'bloom', kp_param: 'unlit' },
+        knowledge: { kp_limit: 'fruit', kp_mono: 'repeat', kp_extrema: 'bloom', kp_param: 'unlit' },
         emotion: { label: '困惑', tone: 'confused', confidence: 0.69, note: '连续两次未提交练习，提问集中在端点概念。' },
         support: '等待班主任关怀', supportTone: 'ochre',
         voice: '“极值点是不是也可能是端点？”',
-        evidence: ['课堂 00:18:30：提出问题，语气不确定', '作业第 20 题：混淆端点与极值点'],
+        evidence: ['课堂 00:18:30：提出问题，语气不确定', '作业第 20 题：混淆端点与极值点', '作业第 22 题：同类步骤需要提示'],
+        wristband: { full: { type: 'HRV', summary: '基线附近', quality: 'good' }, low: null },
         updatedAt: '09:40'
       },
       {
         id: 's_chen', name: '陈知夏', initial: '陈', tone: 'olive',
-        knowledge: { kp_limit: 'fruit', kp_mono: 'fruit', kp_extrema: 'unlit', kp_param: 'unlit' },
+        knowledge: { kp_limit: 'fruit', kp_mono: 'fruit', kp_extrema: 'repeat', kp_param: 'unlit' },
         emotion: { label: '平稳', tone: 'calm', confidence: 0.74, note: '课堂参与稳定，暂无需要立即介入的信号。' },
-        support: '保持当前节奏', supportTone: 'success',
+        support: '极值判定需一次短复现', supportTone: 'repeat',
         voice: '“端点代入以后，还要比较左右两侧吗？”',
-        evidence: ['课堂 00:34:16：主动确认步骤', '作业第 15 题：基础步骤正确'],
+        evidence: ['课堂 00:34:16：主动确认步骤', '作业第 15 题：基础步骤正确', '极值判定：需要提示后才能继续'],
+        wristband: { full: { type: 'HRV', summary: '基线附近', quality: 'good' }, low: null },
         updatedAt: '09:35'
       },
       {
@@ -138,6 +156,7 @@
         support: '结果成熟，可迁移', supportTone: 'fruit',
         voice: '“如果导数在区间内小于零，原函数就递减。”',
         evidence: ['课堂 00:12:05：完整复述规律', '迁移练习：正确完成 2 道变式题'],
+        wristband: { full: { type: 'ECG', summary: '节律稳定', quality: 'good' }, low: null },
         updatedAt: '09:38'
       },
       {
@@ -147,15 +166,17 @@
         support: '等待班主任与咨询师协同', supportTone: 'ochre',
         voice: '“我先跳过最后一道，等会儿再写。”',
         evidence: ['课堂 00:31:08：回避长题', '近三次练习未完成率上升'],
+        wristband: { full: { type: 'HRV', summary: '相对自身基线升高', quality: 'fair' }, low: { type: 'HRV', summary: '相对自身基线升高', quality: 'fair' } },
         updatedAt: '09:39'
       },
       {
         id: 's_gu', name: '顾清和', initial: '顾', tone: 'blue',
-        knowledge: { kp_limit: 'bloom', kp_mono: 'unlit', kp_extrema: 'unlit', kp_param: 'unlit' },
+        knowledge: { kp_limit: 'repeat', kp_mono: 'unlit', kp_extrema: 'unlit', kp_param: 'unlit' },
         emotion: { label: '专注', tone: 'focused', confidence: 0.76, note: '能够跟随课堂节奏，等待进一步证据。' },
-        support: '课堂提问，继续观察', supportTone: 'muted',
+        support: '需要重复记忆：安排概念复述', supportTone: 'repeat',
         voice: '“导数定义里的极限，我还没完全想明白。”',
         evidence: ['课堂：主动记录关键步骤', '作业第 12 题：概念辨析不完整'],
+        wristband: { full: { type: 'ECG', summary: '节律稳定', quality: 'good' }, low: null },
         updatedAt: '09:33'
       }
     ],
@@ -427,6 +448,8 @@
     parentReceipts: []
   };
 
+  SEED.schemes = SCHEMES;
+
   function deepClone(value) {
     return JSON.parse(JSON.stringify(value));
   }
@@ -478,6 +501,7 @@
     TASK_TYPES: TASK_TYPES,
     TASK_STATUS: TASK_STATUS,
     REPORT_STATUS: REPORT_STATUS,
+    SCHEMES: SCHEMES,
     createSeedData: createSeedData,
     getStudent: getStudent,
     getKp: getKp,

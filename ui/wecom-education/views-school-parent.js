@@ -168,7 +168,7 @@
       ['班主任', '企业微信成员', 'homeroom', '跨场景摘要、家长反馈确认'],
       ['学科老师', '企业微信成员', 'subject', '当前课堂、作业批改、学生面板'],
       ['心理咨询师', '企业微信成员', 'counselor', '授权摘要、复核与转介'],
-      ['助教任务负责人', '企业微信成员', 'assistant', '学科讲评与批改候选'],
+      ['助教任务权限', '同一 B 端系统内授予', 'assistant', '学科讲评与批改候选（非独立账号）'],
       ['校级 Metameta', '独立 Web 账号', 'school_metameta', '聚合、审批、资源、审计'],
       ['家长 / 监护人', '微信外部联系人', 'parent_external', '仅本人子女的确认报告']
     ];
@@ -297,6 +297,7 @@
     var tips = {
       fruit: '可以请孩子用自己的话讲一遍，家长只倾听，不急着纠正。',
       bloom: '可以问“哪一步最容易卡住？”，把问题说小一点，不直接给答案。',
+      repeat: '可以请孩子隔一天再讲一次，或在作业前用两分钟复述关键步骤。',
       unlit: '现在不需要额外加题，保持课堂节奏和作息即可。'
     };
     return '' +
@@ -317,7 +318,7 @@
     return '' +
       '<div class="wc-stack">' +
         '<section class="wc-card wc-parent-psych-hero"><span class="wc-eyebrow">心理分析 · 家长版</span><h2>' + esc(student.name) + ' 的学习支持摘要</h2><p>认知与情绪分开呈现。这里展示的是课堂中的学习情境线索，不是心理诊断。</p></section>' +
-        '<section class="wc-card wc-channel-card wc-channel-card--cognition"><div class="wc-card__head"><div><span class="wc-eyebrow">认知观察</span><h3>目前的学科进展</h3></div>' + v.badge('结果 ' + summary.fruit + ' · 开花 ' + summary.bloom, 'olive') + '</div><p>' + esc(report.sections.filter(function (s) { return s.title.indexOf('学习') >= 0; })[0] ? report.sections.filter(function (s) { return s.title.indexOf('学习') >= 0; })[0].body : report.summary) + '</p><div class="wc-parent-still-unknown"><b>当前仍不知道什么</b><p>还需要一次课堂练习来确认孩子能否独立迁移，不在家庭中额外加压或提前下结论。</p></div></section>' +
+        '<section class="wc-card wc-channel-card wc-channel-card--cognition"><div class="wc-card__head"><div><span class="wc-eyebrow">认知观察</span><h3>目前的学科进展</h3></div>' + v.badge('结果 ' + summary.fruit + ' · 开花 ' + summary.bloom + ' · 需重复 ' + summary.repeat, 'olive') + '</div><p>' + esc(report.sections.filter(function (s) { return s.title.indexOf('学习') >= 0; })[0] ? report.sections.filter(function (s) { return s.title.indexOf('学习') >= 0; })[0].body : report.summary) + '</p><div class="wc-parent-still-unknown"><b>当前仍不知道什么</b><p>还需要一次课堂练习来确认孩子能否独立迁移，不在家庭中额外加压或提前下结论。</p></div></section>' +
         '<section class="wc-card wc-channel-card wc-channel-card--emotion"><div class="wc-card__head"><div><span class="wc-eyebrow">情绪观察</span><h3>课堂中的表达线索</h3></div>' + v.badge(emotion.label, 'ochre') + '</div><p>' + esc(report.includeEmotion === false ? '教师本次未纳入情绪摘要。' : emotion.note) + '</p><div class="wc-parent-confidence"><span>证据置信度</span>' + v.progressBar(Math.round((emotion.confidence || 0) * 100), 'ochre') + '<b>' + Math.round((emotion.confidence || 0) * 100) + '%</b></div><div class="wc-parent-still-unknown"><b>当前仍不知道什么</b><p>仅凭一次课堂表达不能判断原因，需要班主任或咨询师在授权范围内进一步了解。</p></div></section>' +
         '<section class="wc-card wc-parent-action-card"><span class="wc-eyebrow">在家可以做的一件事</span><h3>先连接，再帮助</h3><p>' + esc(report.familyAction) + '</p><div class="wc-inline-actions"><button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="parent-contact-teacher" data-student="' + esc(student.id) + '">' + (report.communicationRequested ? '已申请与老师沟通' : '申请与老师沟通') + '</button><button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="select-parent-page" data-page="report">返回汇总报告</button></div></section>' +
         '<p class="wc-small-note wc-parent-boundary">' + icon('shield', 14) + ' 系统不做临床诊断、不贴人格标签，也不把情绪线索当成事实结论。</p>' +

@@ -7,7 +7,11 @@
   var icon = v.icon;
 
   function tasksForRole(data, roleId) {
-    return (data.tasks || []).filter(function (task) { return task.role === roleId; });
+    return (data.tasks || []).filter(function (task) {
+      if (task.role === roleId) return true;
+      // 助教是同一 B 端系统内的任务权限，不单独设账号；学科老师账号可承接助教任务。
+      return roleId === 'subject' && task.role === 'assistant';
+    });
   }
 
   function roleTaskCounts(data, roleId) {
@@ -43,19 +47,19 @@
     var pendingTasks = (data.tasks || []).filter(function (t) { return t.status !== 'done'; }).length;
     var surfaces = [
       {
-        key: 'staff', number: '01', tag: 'WECOM THIRD-PARTY APP', title: '企业微信第三方应用',
-        desc: '教师、班主任、学科老师、心理咨询师与助教任务负责人共用一个入口。固定四页：每日任务、上课状态、作业状态、家长反馈。',
-        cta: '打开教师工作台 →', icon: 'clipboard', tone: 'olive'
+        key: 'staff', number: '01', tag: 'ONE B-END SYSTEM · 3 ACCOUNTS', title: 'Tender Education B 端系统',
+        desc: '班主任、学科老师、心理咨询师三种账号在同一个系统按权限工作；助教是任务权限，不是第四个端。固定四页：每日任务、上课状态、作业状态、家长反馈。',
+        cta: '打开同一个 B 端系统 →', icon: 'clipboard', tone: 'olive'
       },
       {
-        key: 'deep', number: '02', tag: 'TENDER DEEP H5 / PWA', title: 'Tender 深度工作台',
-        desc: '承接长录音时间线、批量作业批改、学生系统面板、知识森林、心理分析与多人 Agent 协作。',
-        cta: '打开深度 H5 →', icon: 'spark', tone: 'blue'
+        key: 'deep', number: '02', tag: 'TOTAL TREE · SAME B-END SYSTEM', title: '课堂总树展开工作区',
+        desc: '同一 B 端系统内部的展开视图：全班四态课堂总树、课堂时间线、批改工作台、知识森林、心理分析与天使协作。不单独做一个端。',
+        cta: '打开课堂总树展开工作区 →', icon: 'tree', tone: 'blue'
       },
       {
-        key: 'school', number: '03', tag: 'SCHOOL METAMETA WEB', title: '校级 Metameta 控制台',
-        desc: '独立桌面 Web，固定五页：总览、待审批、教师支持、风险与审计、资源与授权。',
-        cta: '打开学校控制台 →', icon: 'shield', tone: 'mauve'
+        key: 'school', number: '03', tag: 'SCHOOL METAMETA WEB', title: '校级 Metameta 治理控制台',
+        desc: '独立治理入口，固定五页：总览、待审批、教师支持、风险与审计、资源与授权。',
+        cta: '打开学校治理控制台 →', icon: 'shield', tone: 'mauve'
       },
       {
         key: 'parent', number: '04', tag: 'PARENT WECHAT H5', title: '家长微信端',
@@ -74,14 +78,14 @@
         '<main class="wc-hub-main" id="app-main">' +
           '<section class="wc-hero">' +
             '<div class="wc-hero__copy">' +
-              '<div class="wc-eyebrow">ENTERPRISE WECHAT · THIRD-PARTY APP · E0 INTERACTIVE DEMO</div>' +
-              '<h1>从企业微信工作台，<br><em>进入一所学校真实的一天。</em></h1>' +
-              '<p>教师、班主任、学科老师、心理咨询师和助教任务负责人共用一个企业微信第三方应用；重任务进入 Tender 深度 H5/PWA；校级 Metameta 使用独立 Web 控制台；家长在微信端接收教师确认后的报告。</p>' +
+              '<div class="wc-eyebrow">ONE B-END SYSTEM · 3 ACCOUNTS · CLASS TOTAL TREE</div>' +
+              '<h1>一个 B 端系统，<br><em>让全班每个学生都在课堂总树上。</em></h1>' +
+              '<p>班主任、学科老师、心理咨询师三种账号在同一个 B 端系统按权限工作，助教是同一系统内的任务权限。课堂时间线升级为全班参与的课堂总树：录音转文字 → AI 识别 → 教师确认，记录每个学生谁需要重复记忆、谁开花需要干预、谁已经结果；支持全手环 + 作业和低手环 + 作业两套方案。</p>' +
               '<div class="wc-hero__actions">' +
-                '<button type="button" class="wc-btn wc-btn--primary" data-action="navigate" data-surface="staff">从企业微信进入教师工作台 ' + icon('arrow', 16) + '</button>' +
-                '<button type="button" class="wc-btn wc-btn--secondary" data-action="navigate" data-surface="deep">打开 Tender 深度 H5</button>' +
+                '<button type="button" class="wc-btn wc-btn--primary" data-action="navigate" data-surface="staff">进入同一个 B 端系统 ' + icon('arrow', 16) + '</button>' +
+                '<button type="button" class="wc-btn wc-btn--secondary" data-action="navigate" data-surface="deep" data-tab="forest">打开课堂总树展开工作区</button>' +
               '</div>' +
-              '<div class="wc-hero__proof"><span>' + icon('check', 14) + ' 4 个固定工作台页面</span><span>' + icon('check', 14) + ' 5 个校级治理页面</span><span>' + icon('check', 14) + ' 3 个家长端页面</span></div>' +
+              '<div class="wc-hero__proof"><span>' + icon('check', 14) + ' 1 个 B 端系统</span><span>' + icon('check', 14) + ' 3 种账号权限</span><span>' + icon('check', 14) + ' 4 态课堂总树</span><span>' + icon('check', 14) + ' 2 套采集方案</span></div>' +
             '</div>' +
             '<div class="wc-hero__stage" aria-label="企业微信工作台预览">' +
               '<div class="wc-mock-phone">' +
@@ -94,7 +98,7 @@
                     '<span>' + icon('camera', 18) + '作业状态</span>' +
                     '<span>' + icon('message', 18) + '家长反馈</span>' +
                   '</div>' +
-                  '<div class="wc-mock-phone__task"><span class="wc-live-dot"></span><div><b>今日 6 条候选任务</b><small>天使已生成建议，等待教师确认</small></div></div>' +
+                  '<div class="wc-mock-phone__task"><span class="wc-live-dot"></span><div><b>课堂总树 · 全班在树上</b><small>需要重复记忆 / 开花需干预 / 结果</small></div></div>' +
                 '</div>' +
               '</div>' +
               '<div class="wc-hero__stamp"><b>E0 · 可交互演示</b><span>真实企业微信授权、ASR/OCR 与家长微信通道待接入</span></div>' +
@@ -102,7 +106,7 @@
           '</section>' +
 
           '<section class="wc-section">' +
-            v.sectionTitle('FOUR SURFACES · ONE EVIDENCE CHAIN', '四个产品面，围绕同一个学生', '不是把功能堆在一起，而是让每个角色只看自己需要的那一面。') +
+            v.sectionTitle('ONE B-END SYSTEM · GOVERNANCE · FAMILY', '同一个 B 端系统，加上治理与家长交付', '教师侧不再拆成多个端；账号权限决定能看什么、能做什么。') +
             '<div class="wc-surface-grid">' +
               surfaces.map(function (surface) {
                 return '<article class="wc-surface-card wc-surface-card--' + surface.tone + '">' +
@@ -132,12 +136,12 @@
             '<div class="wc-card wc-guide-card">' +
               '<div class="wc-card__head"><div><span class="wc-eyebrow">DEMO ROUTE</span><h3>六步走完一次完整闭环</h3></div>' + v.badge('约 3 分钟', 'olive') + '</div>' +
               '<ol class="wc-steps">' +
-                '<li><b>进入教师工作台</b><span>在“每日任务”看班主任、学科、咨询师与助教的任务。</span></li>' +
-                '<li><b>查看上课状态</b><span>推进模拟转写，观察“开花”如何生成最小支持候选。</span></li>' +
-                '<li><b>打开深度 H5</b><span>确认作业批改、查看知识森林与独立情绪通道。</span></li>' +
-                '<li><b>发送家长反馈</b><span>教师确认报告后，发送到家长微信端。</span></li>' +
-                '<li><b>家长确认收到</b><span>在家长微信端确认回执、反馈家庭困难。</span></li>' +
-                '<li><b>校级审批与审计</b><span>在独立 Web 控制台批准资源或受控下钻。</span></li>' +
+                '<li><b>进入同一个 B 端系统</b><span>切换班主任、学科老师、心理咨询师三种账号，查看不同权限；助教是任务权限。</span></li>' +
+                '<li><b>打开课堂总树</b><span>在上课状态查看全班四态：未点亮、需要重复记忆、开花需干预、结果。</span></li>' +
+                '<li><b>切换两套采集方案</b><span>全手环 + 作业 / 低手环 + 作业；HRV/ECG 只进入独立情绪通道。</span></li>' +
+                '<li><b>推进时间线并确认候选</b><span>录音转文字 → AI 候选 → 教师确认 → 总树更新。</span></li>' +
+                '<li><b>作业回流同一棵树</b><span>作业批改确认后回到相同学生与知识点。</span></li>' +
+                '<li><b>家长反馈与校级治理</b><span>教师确认后发送家长微信端；校级在独立治理控制台审批与审计。</span></li>' +
               '</ol>' +
             '</div>' +
           '</section>' +
@@ -207,18 +211,93 @@
         (filtered.length
           ? '<div class="wc-stack wc-stack--sm">' + filtered.map(function (task) { return renderTaskCard(state, task); }).join('') + '</div>'
           : v.emptyState('这个筛选下没有任务', '切换筛选条件，或切换到其他演示身份查看对应任务。', '<button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="filter-tasks" data-filter="all">查看全部任务</button>')) +
-        '<div class="wc-tip-card"><span>' + icon('shield', 16) + '</span><p>当前演示身份：<b>' + esc(role.label) + '</b>。切换身份会重新计算可见范围，不继承上一个角色的操作上下文。</p></div>' +
+        '<div class="wc-tip-card"><span>' + icon('shield', 16) + '</span><p>当前演示账号：<b>' + esc(role.label) + '</b>。三种账号在同一个 B 端系统内切换，可见范围重新计算、不继承旧上下文；助教是任务权限，不单独设端。</p></div>' +
       '</div>';
+  }
+
+  function studentsByStage(data, kpId) {
+    var groups = { unlit: [], repeat: [], bloom: [], fruit: [] };
+    (data.students || []).forEach(function (student) {
+      var st = (student.knowledge && student.knowledge[kpId]) || 'unlit';
+      (groups[st] || groups.unlit).push(student);
+    });
+    return groups;
+  }
+
+  function wristbandFor(student, schemeId) {
+    if (!student.wristband) return null;
+    return schemeId === 'full' ? student.wristband.full : student.wristband.low;
+  }
+
+  function renderClassTotalTree(state) {
+    var data = state.data;
+    var schemeId = data.meta.collectionScheme || 'full';
+    var schemes = data.schemes || [];
+    var scheme = schemes.find(function (s) { return s.id === schemeId; }) || schemes[0] || { id: 'full', short: '全手环 + 作业', label: '全手环方案 + 作业方案', note: '', summary: '' };
+    var covered = (data.students || []).filter(function (s) { return !!wristbandFor(s, schemeId); });
+    var coveredNames = covered.map(function (s) { return s.name; }).join('、');
+    var bandNote = schemeId === 'full'
+      ? '全手环方案：全班 ' + covered.length + '/' + data.students.length + ' 人佩戴；HRV/ECG 只进入情绪通道，不进入认知坐标。'
+      : '低手环方案：本节 ' + covered.length + '/' + data.students.length + ' 人佩戴（' + (coveredNames || '无') + '）；其余学生显示“无生理通道证据”，不推断、不补值。';
+    var labels = { unlit: '未点亮', repeat: '需要重复记忆', bloom: '开花需干预', fruit: '结果' };
+    var nodes = D.KNOWLEDGE_POINTS.map(function (kp) {
+      var groups = studentsByStage(data, kp.id);
+      var chips = (data.students || []).map(function (s) {
+        var st = (s.knowledge && s.knowledge[kp.id]) || 'unlit';
+        var band = wristbandFor(s, schemeId);
+        return '<button type="button" class="wc-tree-chip wc-tree-chip--' + st + '" data-action="open-student" data-id="' + esc(s.id) + '" title="' + esc(s.name + ' · ' + kp.name + ' · ' + labels[st]) + '">' +
+          '<span>' + esc(s.initial) + '</span><small>' + esc(labels[st]) + '</small>' + (band ? '<i>' + esc(band.type) + '</i>' : '') + '</button>';
+      }).join('');
+      return '<div class="wc-total-node">' +
+        '<div class="wc-total-node__head"><span class="wc-total-node__index">' + kp.order + '</span><div><b>' + esc(kp.name) + '</b><small>' + groups.fruit.length + ' 结果 · ' + groups.bloom.length + ' 开花 · ' + groups.repeat.length + ' 重复 · ' + groups.unlit.length + ' 未点亮</small></div></div>' +
+        '<div class="wc-tree-chips">' + chips + '</div>' +
+      '</div>';
+    }).join('');
+    function stageList(stage, label, tone) {
+      var items = [];
+      (data.students || []).forEach(function (s) {
+        D.KNOWLEDGE_POINTS.forEach(function (kp) {
+          if (((s.knowledge || {})[kp.id] || 'unlit') === stage) items.push({ s: s, kp: kp });
+        });
+      });
+      return '<div class="wc-tree-quick-group wc-tree-quick-group--' + tone + '"><b>' + label + '</b><div>' +
+        (items.length ? items.map(function (it) {
+          return '<button type="button" class="wc-tree-quick-item" data-action="open-student" data-id="' + esc(it.s.id) + '">' + esc(it.s.name) + '<small>' + esc(it.kp.name) + '</small></button>';
+        }).join('') : '<span class="wc-muted wc-sm">暂无</span>') +
+        '</div></div>';
+    }
+    return '' +
+      '<section class="wc-card wc-class-tree">' +
+        '<div class="wc-card__head"><div><span class="wc-eyebrow">CLASS TOTAL TREE · 全班参与</span><h3>课堂总树</h3><p class="wc-muted">' + esc(scheme.summary || '全班每个学生都在树上；先看状态，再确认支持。') + '</p></div><span class="wc-badge wc-badge--olive">全班 ' + data.students.length + ' 人</span></div>' +
+        '<div class="wc-scheme-switch" role="tablist" aria-label="采集方案">' + schemes.map(function (s) {
+          return '<button type="button" class="wc-scheme-btn ' + (s.id === schemeId ? 'is-active' : '') + '" data-action="select-scheme" data-scheme="' + esc(s.id) + '" role="tab" aria-selected="' + (s.id === schemeId) + '"><b>' + esc(s.short) + '</b><small>' + esc(s.note) + '</small></button>';
+        }).join('') + '</div>' +
+        '<div class="wc-band-note ' + (schemeId === 'full' ? 'is-full' : 'is-low') + '">' + icon('activity', 15) + '<span>' + esc(bandNote) + '</span></div>' +
+        '<div class="wc-total-tree">' +
+          '<svg class="wc-total-tree__art" viewBox="0 0 360 300" aria-hidden="true"><circle cx="180" cy="120" r="118" fill="#edf1e5"/><circle cx="112" cy="152" r="72" fill="#f1eee3"/><circle cx="250" cy="150" r="76" fill="#efece0"/><path d="M180 288 C176 246 180 224 180 190" fill="none" stroke="#c9c4b4" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M180 220 C142 200 112 178 96 148" fill="none" stroke="#c9c4b4" stroke-width="7" stroke-linecap="round" opacity=".45"/><path d="M180 220 C218 200 248 178 264 148" fill="none" stroke="#c9c4b4" stroke-width="7" stroke-linecap="round" opacity=".45"/><circle cx="180" cy="112" r="70" fill="#f6f2e7" opacity=".9"/></svg>' +
+          '<div class="wc-total-tree__legend">' + ['unlit', 'repeat', 'bloom', 'fruit'].map(function (st) { return '<span><i class="wc-dot wc-dot--' + st + '"></i>' + labels[st] + '</span>'; }).join('') + '</div>' +
+          '<div class="wc-total-tree__nodes">' + nodes + '</div>' +
+        '</div>' +
+        '<div class="wc-tree-quick-lists">' +
+          stageList('repeat', '谁需要重复记忆', 'repeat') +
+          stageList('bloom', '谁正在开花需干预', 'bloom') +
+          stageList('fruit', '谁已经结果', 'fruit') +
+        '</div>' +
+        '<p class="wc-small-note">总树不是排名：每个学生都在树上；无证据显示未点亮；状态由教师确认，作业可回流修正，新的反证可触发回退。</p>' +
+      '</section>';
   }
 
   function renderLessonPage(state) {
     var data = state.data;
     var lesson = data.lesson;
     var bloomStudents = allBloomStudents(data);
+    var repeatStudents = (data.students || []).filter(function (student) {
+      return Object.keys(student.knowledge || {}).some(function (kpId) { return student.knowledge[kpId] === 'repeat'; });
+    });
     var recent = lesson.segments.slice(-3).reverse();
     var kpStats = D.KNOWLEDGE_POINTS.map(function (kp) {
-      var counts = { fruit: 0, bloom: 0, unlit: 0 };
-      data.students.forEach(function (student) {
+      var counts = { fruit: 0, bloom: 0, repeat: 0, unlit: 0 };
+      (data.students || []).forEach(function (student) {
         var stage = (student.knowledge && student.knowledge[kp.id]) || 'unlit';
         counts[stage] = (counts[stage] || 0) + 1;
       });
@@ -228,12 +307,12 @@
     return '' +
       '<div class="wc-stack">' +
         '<section class="wc-card wc-lesson-card">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">课堂场景控制台 · 一堂课一个 SceneRun</span><h2>' + esc(lesson.title) + '</h2><p class="wc-muted">' + esc(lesson.className) + ' · 授课教师 ' + esc(lesson.teacher) + '（Human Metameta）</p></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">课堂总树 · 一堂课一个 SceneRun</span><h2>' + esc(lesson.title) + '</h2><p class="wc-muted">' + esc(lesson.className) + ' · 授课教师 ' + esc(lesson.teacher) + '（Human Metameta）</p></div>' +
             '<span class="wc-live-pill ' + (lesson.running ? 'is-live' : 'is-paused') + '">' + (lesson.running ? '<i class="wc-live-dot"></i>模拟转写中' : '已暂停') + '</span></div>' +
           '<div class="wc-lesson-meta">' +
             '<div><span>已进行</span><b>' + D.formatElapsed(lesson.elapsed) + '</b></div>' +
             '<div><span>当前阶段</span><b>' + esc(lesson.stages[lesson.stageIndex] || lesson.stages[0]) + '</b></div>' +
-            '<div><span>检测到开花</span><b>' + bloomStudents.length + ' 位学生</b></div>' +
+            '<div><span>开花 / 需重复</span><b>' + bloomStudents.length + ' / ' + repeatStudents.length + ' 人</b></div>' +
           '</div>' +
           '<div class="wc-stepper">' + lesson.stages.map(function (stage, i) {
             var cls = i < lesson.stageIndex ? 'is-done' : i === lesson.stageIndex ? 'is-active' : '';
@@ -242,29 +321,31 @@
           '<div class="wc-inline-actions">' +
             '<button type="button" class="wc-btn wc-btn--primary wc-btn--sm" data-action="advance-lesson">' + icon('play', 14) + ' 推进 10 秒课堂（模拟转写）</button>' +
             '<button type="button" class="wc-btn wc-btn--secondary wc-btn--sm" data-action="toggle-lesson">' + icon(lesson.running ? 'pause' : 'play', 14) + (lesson.running ? ' 暂停采集' : ' 继续采集') + '</button>' +
-            '<button type="button" class="wc-text-link" data-action="open-deep" data-tab="timeline">完整时间线 ' + icon('arrow', 14) + '</button>' +
           '</div>' +
-          '<p class="wc-small-note">录音授权在本节课内一次开启，可随时手动暂停；教师确认前，转写不会变成学生结论。</p>' +
+          '<p class="wc-small-note">录音转文字只生成本节课证据；AI 提出四态候选，教师确认后才更新总树；授权一次开启，可随时手动暂停。</p>' +
         '</section>' +
 
+        renderClassTotalTree(state) +
+
         '<section class="wc-card">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">LIVE TRANSCRIPT · 最近 3 条</span><h3>课堂转写</h3></div><span class="wc-badge wc-badge--muted">演示识别</span></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">CLASS TIMELINE · 录音 → ASR → AI 候选 → 教师确认</span><h3>课堂时间线</h3></div>' +
+            '<button type="button" class="wc-text-link" data-action="open-deep" data-tab="timeline">展开完整总树与时间线 ' + icon('arrow', 14) + '</button></div>' +
           '<div class="wc-transcript-list">' + recent.map(function (seg) {
-            return '<div class="wc-transcript"><time>' + esc(seg.time) + '</time><div><div class="wc-transcript__who"><b>' + esc(seg.speaker) + '</b><span>' + esc(seg.role) + '</span>' + (seg.studentId ? '<button type="button" class="wc-mini-link" data-action="open-student" data-id="' + esc(seg.studentId) + '">查看学生面板</button>' : '') + '</div><p>' + esc(seg.text) + '</p><div class="wc-transcript__tags">' + v.badge(v.kpName(seg.kpId), 'olive') + (seg.emotionHint ? v.badge(seg.emotionHint, 'ochre') : '') + '</div></div></div>';
+            return '<div class="wc-transcript"><time>' + esc(seg.time) + '</time><div><div class="wc-transcript__who"><b>' + esc(seg.speaker) + '</b><span>' + esc(seg.role) + '</span>' + (seg.studentId ? '<button type="button" class="wc-mini-link" data-action="open-student" data-id="' + esc(seg.studentId) + '">查看学生面板</button>' : '') + '</div><p>' + esc(seg.text) + '</p><div class="wc-transcript__tags">' + v.badge(v.kpName(seg.kpId), 'olive') + (seg.aiHint ? v.badge(seg.aiHint, 'blue') : '') + (seg.emotionHint ? v.badge(seg.emotionHint, 'ochre') : '') + '</div></div></div>';
           }).join('') + '</div>' +
         '</section>' +
 
         '<section class="wc-card">' +
           '<div class="wc-card__head"><div><span class="wc-eyebrow">KNOWLEDGE NODES</span><h3>这节课的知识节点</h3></div><span class="wc-muted wc-sm">不同知识点对应不同状态与情绪线索</span></div>' +
           '<div class="wc-kp-list">' + kpStats.map(function (item) {
-            var total = item.counts.fruit + item.counts.bloom + item.counts.unlit || 1;
-            return '<div class="wc-kp-row"><div class="wc-kp-row__head"><b>' + esc(item.kp.name) + '</b><span>' + item.counts.fruit + ' 结果 · ' + item.counts.bloom + ' 开花 · ' + item.counts.unlit + ' 未点亮</span></div>' +
-              '<div class="wc-segment-bar"><span class="is-fruit" style="width:' + Math.round(item.counts.fruit / total * 100) + '%"></span><span class="is-flower" style="width:' + Math.round(item.counts.bloom / total * 100) + '%"></span><span class="is-unlit" style="width:' + Math.round(item.counts.unlit / total * 100) + '%"></span></div></div>';
+            var total = item.counts.fruit + item.counts.bloom + item.counts.repeat + item.counts.unlit || 1;
+            return '<div class="wc-kp-row"><div class="wc-kp-row__head"><b>' + esc(item.kp.name) + '</b><span>' + item.counts.fruit + ' 结果 · ' + item.counts.bloom + ' 开花 · ' + item.counts.repeat + ' 重复 · ' + item.counts.unlit + ' 未点亮</span></div>' +
+              '<div class="wc-segment-bar"><span class="is-fruit" style="width:' + Math.round(item.counts.fruit / total * 100) + '%"></span><span class="is-flower" style="width:' + Math.round(item.counts.bloom / total * 100) + '%"></span><span class="is-repeat" style="width:' + Math.round(item.counts.repeat / total * 100) + '%"></span><span class="is-unlit" style="width:' + Math.round(item.counts.unlit / total * 100) + '%"></span></div></div>';
           }).join('') + '</div>' +
         '</section>' +
 
         '<section class="wc-card">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">BLOOM EVENTS</span><h3>正在开花的学生</h3></div><div class="wc-card__head-actions"><button type="button" class="wc-btn wc-btn--primary wc-btn--xs" data-action="check-blooms">' + icon('spark', 14) + ' 检查开花并生成候选</button></div></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">BLOOM EVENTS · 需要教师确认</span><h3>正在开花需要干预的学生</h3></div><div class="wc-card__head-actions"><button type="button" class="wc-btn wc-btn--primary wc-btn--xs" data-action="check-blooms">' + icon('spark', 14) + ' 检查开花并生成候选</button></div></div>' +
           '<div class="wc-stack wc-stack--sm">' + bloomStudents.map(function (student) {
             var bloomKps = D.KNOWLEDGE_POINTS.filter(function (kp) { return student.knowledge[kp.id] === 'bloom'; });
             return '<button type="button" class="wc-student-row" data-action="open-student" data-id="' + esc(student.id) + '">' +
@@ -273,14 +354,14 @@
               '<span class="wc-student-row__side">' + v.badge(student.support, student.supportTone || 'muted') + icon('chevron', 16) + '</span>' +
             '</button>';
           }).join('') + '</div>' +
-          '<p class="wc-small-note">规则：学科问题进入助教任务；情绪问题进入班主任任务；任何候选都要教师确认。</p>' +
+          '<p class="wc-small-note">规则：学科问题进入助教任务权限或学科老师任务；情绪问题进入班主任任务；需要重复记忆只安排短复现或次日最小验证，任何候选都要教师确认。</p>' +
         '</section>' +
 
         '<section class="wc-card">' +
-          '<div class="wc-card__head"><div><span class="wc-eyebrow">STUDENT PANELS</span><h3>学生系统面板</h3></div><span class="wc-muted wc-sm">点击查看单个学生</span></div>' +
+          '<div class="wc-card__head"><div><span class="wc-eyebrow">STUDENT PANELS · 全班参与</span><h3>学生系统面板</h3></div><span class="wc-muted wc-sm">点击查看单个学生</span></div>' +
           '<div class="wc-student-strip">' + data.students.map(function (student) {
             var summary = v.stageSummary(student);
-            return '<button type="button" class="wc-student-chip" data-action="open-student" data-id="' + esc(student.id) + '">' + v.avatar(student.initial, student.tone, 'wc-avatar--sm') + '<span><b>' + esc(student.name) + '</b><small>' + summary.fruit + ' 结果 · ' + summary.bloom + ' 开花</small></span></button>';
+            return '<button type="button" class="wc-student-chip" data-action="open-student" data-id="' + esc(student.id) + '">' + v.avatar(student.initial, student.tone, 'wc-avatar--sm') + '<span><b>' + esc(student.name) + '</b><small>' + summary.fruit + ' 结果 · ' + summary.bloom + ' 开花 · ' + summary.repeat + ' 重复</small></span></button>';
           }).join('') + '</div>' +
         '</section>' +
       '</div>';
@@ -387,7 +468,7 @@
         '</select></label>' +
         '<span class="wc-role-scope">' + icon('users', 13) + esc(role.scope) + '</span>' +
       '</div>' +
-      '<p class="wc-role-note">切换演示身份会重新计算权限；不会继承上一个角色的操作上下文。</p>';
+      '<p class="wc-role-note">一个 B 端系统 · 三种账号权限；助教是任务权限，不单独设端。切换账号会重新计算权限，不继承旧上下文。</p>';
 
     var bottomNav = '' +
       v.bottomNavButton(state.ui.staffPage === 'tasks', 'select-staff-page', 'tasks', 'clipboard', '每日任务', counts.pending || '') +

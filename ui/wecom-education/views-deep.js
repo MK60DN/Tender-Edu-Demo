@@ -1,4 +1,4 @@
-/* Tender Education · 企业微信第三方应用 DEMO · Tender 深度 H5 / PWA */
+/* Tender Education · 企业微信第三方应用 DEMO · 课堂总树展开工作区（同一 B 端系统内） */
 (function () {
   'use strict';
   var D = window.TenderDemo;
@@ -32,7 +32,7 @@
         { left: 46, top: 72 }
       ][index] || { left: 46, top: 46 };
       return '<button type="button" class="wc-forest-node wc-forest-node--' + stage + ' ' + (selectedKpId === kp.id ? 'is-selected' : '') + '" data-action="select-forest-node" data-kp="' + kp.id + '" style="left:' + pos.left + '%;top:' + pos.top + '%" aria-label="' + esc(kp.name + '：' + D.stageMeta(stage).label) + '">' +
-        '<span>' + (stage === 'fruit' ? '●' : stage === 'bloom' ? '✿' : '○') + '</span><b>' + esc(kp.name) + '</b><small>' + esc(D.stageMeta(stage).label) + '</small></button>';
+        '<span>' + (stage === 'fruit' ? '●' : stage === 'bloom' ? '✿' : stage === 'repeat' ? '↻' : '○') + '</span><b>' + esc(kp.name) + '</b><small>' + esc(D.stageMeta(stage).label) + '</small></button>';
     }).join('');
     return '' +
       '<div class="wc-forest-canvas">' +
@@ -50,7 +50,7 @@
           '<circle cx="210" cy="104" r="64" fill="#f4f0e2" opacity=".8"/>' +
         '</svg>' +
         '<div class="wc-forest-nodes">' + nodes + '</div>' +
-        '<div class="wc-forest-legend"><span><i class="is-fruit"></i>结果</span><span><i class="is-flower"></i>开花</span><span><i class="is-unlit"></i>未点亮</span></div>' +
+        '<div class="wc-forest-legend"><span><i class="is-fruit"></i>结果</span><span><i class="is-flower"></i>开花需干预</span><span><i class="is-repeat"></i>需要重复记忆</span><span><i class="is-unlit"></i>未点亮</span></div>' +
       '</div>';
   }
 
@@ -70,7 +70,7 @@
               '<div class="wc-timeline-item__rail"><span>' + (index + 1) + '</span><i></i></div>' +
               '<div class="wc-timeline-item__body"><div class="wc-timeline-item__head"><b>' + esc(seg.speaker) + '</b><span>' + esc(seg.role) + '</span><time>' + esc(seg.time) + '</time></div>' +
                 '<p>' + esc(seg.text) + '</p>' +
-                '<div class="wc-timeline-item__tags">' + v.badge(v.kpName(seg.kpId), 'olive') + (seg.emotionHint ? v.badge(seg.emotionHint, 'ochre') : '') + (seg.studentId ? '<button type="button" class="wc-mini-link" data-action="open-student" data-id="' + esc(seg.studentId) + '">查看学生面板</button>' : '') + '</div>' +
+                '<div class="wc-timeline-item__tags">' + v.badge(v.kpName(seg.kpId), 'olive') + (seg.aiHint ? v.badge(seg.aiHint, 'blue') : '') + (seg.emotionHint ? v.badge(seg.emotionHint, 'ochre') : '') + (seg.studentId ? '<button type="button" class="wc-mini-link" data-action="open-student" data-id="' + esc(seg.studentId) + '">查看学生面板</button>' : '') + '</div>' +
               '</div>' +
             '</article>';
           }).join('') + '</div>' +
@@ -83,7 +83,7 @@
               var cls = i < lesson.stageIndex ? 'is-done' : i === lesson.stageIndex ? 'is-active' : '';
               return '<div class="wc-stepper__item ' + cls + '"><span>' + (i < lesson.stageIndex ? icon('check', 12) : (i + 1)) + '</span><b>' + esc(stage) + '</b></div>';
             }).join('') + '</div>' +
-            '<div class="wc-mini-stats"><div><b>' + bloomStudents.length + '</b><span>开花学生</span></div><div><b>' + lesson.segments.length + '</b><span>已转写片段</span></div><div><b>0</b><span>自动提交结论</span></div></div>' +
+            '<div class="wc-mini-stats"><div><b>' + bloomStudents.length + '</b><span>开花需干预</span></div><div><b>' + lesson.segments.length + '</b><span>已转写片段</span></div><div><b>0</b><span>自动提交结论</span></div></div>' +
           '</section>' +
           '<section class="wc-card">' +
             '<div class="wc-card__head"><div><span class="wc-eyebrow">STUDENT SYSTEM PANEL</span><h3>' + esc(student.name) + ' 的系统面板</h3></div><button type="button" class="wc-icon-btn" data-action="open-student" data-id="' + esc(student.id) + '" aria-label="展开学生面板">' + icon('external', 16) + '</button></div>' +
@@ -91,7 +91,7 @@
               var st = student.knowledge[kp.id] || 'unlit';
               return '<div class="wc-kp-mini wc-kp-mini--' + st + '"><span>' + D.stageMeta(st).label + '</span><b>' + esc(kp.name) + '</b></div>';
             }).join('') + '</div>' +
-            '<div class="wc-separate-channels"><div class="wc-channel-box"><span>认知通道</span><b>' + v.stageSummary(student).bloom + ' 个开花 · ' + v.stageSummary(student).fruit + ' 个结果</b></div><div class="wc-channel-box"><span>情绪通道</span><b>' + esc(student.emotion.label) + ' · 置信度 ' + Math.round(student.emotion.confidence * 100) + '%</b></div></div>' +
+            '<div class="wc-separate-channels"><div class="wc-channel-box"><span>认知通道</span><b>' + v.stageSummary(student).bloom + ' 个开花 · ' + v.stageSummary(student).repeat + ' 个重复 · ' + v.stageSummary(student).fruit + ' 个结果</b></div><div class="wc-channel-box"><span>情绪通道</span><b>' + esc(student.emotion.label) + ' · 置信度 ' + Math.round(student.emotion.confidence * 100) + '%</b></div></div>' +
             '<p class="wc-small-note">情绪是独立通道，不与认知坐标混在一起。点击“查看学生面板”查看完整证据与最小支持。</p>' +
           '</section>' +
         '</aside>' +
@@ -154,7 +154,7 @@
     var kp = D.getKp(selectedKpId) || D.KNOWLEDGE_POINTS[1];
     var stage = student.knowledge[kp.id] || 'unlit';
     var summary = v.stageSummary(student);
-    var classStats = { fruit: 0, bloom: 0, unlit: 0 };
+    var classStats = { fruit: 0, bloom: 0, repeat: 0, unlit: 0 };
     data.students.forEach(function (s) { Object.keys(s.knowledge || {}).forEach(function (kid) { classStats[s.knowledge[kid]] = (classStats[s.knowledge[kid]] || 0) + 1; }); });
 
     // 用选中的知识点标记节点，方便看出当前查看的是哪一个节点
@@ -164,7 +164,7 @@
       '<div class="wc-deep-stack">' +
         '<section class="wc-card wc-forest-head">' +
           '<div class="wc-card__head"><div><span class="wc-eyebrow">KNOWLEDGE FOREST · 树 → 花 → 果 → 森林</span><h2>从一个学生的知识树，到整个班级的森林</h2><p class="wc-muted">点击树上的知识点查看状态；点击右侧学生矩阵切换观察对象。</p></div><span class="wc-badge wc-badge--olive">' + esc(data.school.className) + '</span></div>' +
-          '<div class="wc-forest-summary"><div><b>' + classStats.fruit + '</b><span>结果</span></div><div><b>' + classStats.bloom + '</b><span>开花</span></div><div><b>' + classStats.unlit + '</b><span>未点亮</span></div><div><b>' + data.students.length + '</b><span>学生</span></div></div>' +
+          '<div class="wc-forest-summary"><div><b>' + classStats.fruit + '</b><span>结果</span></div><div><b>' + classStats.bloom + '</b><span>开花</span></div><div><b>' + classStats.repeat + '</b><span>需重复</span></div><div><b>' + classStats.unlit + '</b><span>未点亮</span></div><div><b>' + data.students.length + '</b><span>学生</span></div></div>' +
           '<div class="wc-student-selector">' + data.students.map(function (s) {
             return '<button type="button" class="wc-chip ' + (s.id === student.id ? 'is-active' : '') + '" data-action="select-deep-student" data-id="' + esc(s.id) + '">' + v.avatar(s.initial, s.tone, 'wc-avatar--xs') + esc(s.name) + '</button>';
           }).join('') + '</div>' +
@@ -172,7 +172,7 @@
 
         '<div class="wc-deep-grid wc-deep-grid--forest">' +
           '<section class="wc-card">' +
-            '<div class="wc-card__head"><div><span class="wc-eyebrow">' + esc(student.name) + ' · 知识树</span><h3>' + summary.fruit + ' 个结果 · ' + summary.bloom + ' 个开花</h3></div>' + v.avatar(student.initial, student.tone) + '</div>' +
+            '<div class="wc-card__head"><div><span class="wc-eyebrow">' + esc(student.name) + ' · 知识树</span><h3>' + summary.fruit + ' 个结果 · ' + summary.bloom + ' 个开花 · ' + summary.repeat + ' 个需重复</h3></div>' + v.avatar(student.initial, student.tone) + '</div>' +
             treeHtml +
             '<div class="wc-forest-node-detail">' +
               '<div class="wc-forest-node-detail__head"><div><span class="wc-eyebrow">当前节点</span><h3>' + esc(kp.name) + '</h3></div>' + v.stagePill(stage) + '</div>' +
@@ -186,10 +186,10 @@
               return '<tr><th>' + esc(s.name) + '</th>' + D.KNOWLEDGE_POINTS.map(function (k) {
                 var st = s.knowledge[k.id] || 'unlit';
                 var active = s.id === student.id && k.id === kp.id;
-                return '<td><button type="button" class="wc-matrix-cell wc-matrix-cell--' + st + ' ' + (active ? 'is-active' : '') + '" data-action="select-forest-cell" data-student="' + esc(s.id) + '" data-kp="' + esc(k.id) + '" aria-label="' + esc(s.name + ' · ' + k.name + ' · ' + D.stageMeta(st).label) + '">' + (st === 'fruit' ? '●' : st === 'bloom' ? '✿' : '○') + '</button></td>';
+                return '<td><button type="button" class="wc-matrix-cell wc-matrix-cell--' + st + ' ' + (active ? 'is-active' : '') + '" data-action="select-forest-cell" data-student="' + esc(s.id) + '" data-kp="' + esc(k.id) + '" aria-label="' + esc(s.name + ' · ' + k.name + ' · ' + D.stageMeta(st).label) + '">' + (st === 'fruit' ? '●' : st === 'bloom' ? '✿' : st === 'repeat' ? '↻' : '○') + '</button></td>';
               }).join('') + '</tr>';
             }).join('') + '</tbody></table></div>' +
-            '<p class="wc-small-note">这不是排名，也不显示分数。矩阵只表示每个知识点当前处于未点亮、开花还是结果，帮助老师决定是否介入。</p>' +
+            '<p class="wc-small-note">这不是排名，也不显示分数。矩阵只表示每个知识点当前处于未点亮、需要重复记忆、开花需干预还是结果，帮助老师决定是否介入。</p>' +
           '</section>' +
         '</div>' +
       '</div>';
@@ -212,7 +212,7 @@
 
         '<div class="wc-deep-grid wc-deep-grid--two">' +
           '<section class="wc-card wc-channel-card wc-channel-card--cognition">' +
-            '<div class="wc-card__head"><div><span class="wc-eyebrow">COGNITION CHANNEL</span><h3>认知通道</h3></div>' + v.badge(summary.bloom ? '需要最小支持' : summary.fruit >= 2 ? '结果稳定' : '继续观察', summary.bloom ? 'flower' : 'olive') + '</div>' +
+            '<div class="wc-card__head"><div><span class="wc-eyebrow">COGNITION CHANNEL</span><h3>认知通道</h3></div>' + v.badge(summary.bloom ? '需要最小支持' : summary.repeat ? '需要重复记忆' : summary.fruit >= 2 ? '结果稳定' : '继续观察', summary.bloom ? 'flower' : summary.repeat ? 'repeat' : 'olive') + '</div>' +
             '<div class="wc-kp-mini-grid">' + D.KNOWLEDGE_POINTS.map(function (kp) {
               var st = student.knowledge[kp.id] || 'unlit';
               return '<div class="wc-kp-mini wc-kp-mini--' + st + '"><span>' + D.stageMeta(st).label + '</span><b>' + esc(kp.name) + '</b></div>';
@@ -279,8 +279,8 @@
       '<div class="wc-page wc-deep">' +
         '<header class="wc-deep-bar">' +
           '<div class="wc-deep-bar__left">' +
-            '<button type="button" class="wc-btn wc-btn--ghost wc-btn--sm" data-action="navigate" data-surface="staff">' + icon('back', 15) + ' 返回企业微信</button>' +
-            '<div class="wc-deep-brand"><span class="wc-brand__mark wc-brand__mark--sm">T</span><div><b>Tender 深度工作台</b><small>H5 / PWA · 从企业微信任务卡进入</small></div></div>' +
+            '<button type="button" class="wc-btn wc-btn--ghost wc-btn--sm" data-action="navigate" data-surface="staff">' + icon('back', 15) + ' 返回 B 端系统</button>' +
+            '<div class="wc-deep-brand"><span class="wc-brand__mark wc-brand__mark--sm">T</span><div><b>课堂总树展开工作区</b><small>同一 B 端系统内部 · 从企业微信任务卡进入</small></div></div>' +
           '</div>' +
           '<div class="wc-deep-bar__right">' +
             '<span class="wc-badge wc-badge--olive">' + esc(v.roleMeta(state.role).label) + '</span>' +
@@ -294,7 +294,7 @@
             ? '<span><b>一次性深链票据校验通过</b> · 来源：企业微信任务卡 · 租户 / 角色 / 学生权限已在 Tender 侧重新校验（演示）</span>'
             : '<span><b>直接访问 DEMO</b> · 正式环境需从企业微信任务卡携带一次性深链票据；演示中可浏览全部页面。</span>') +
         '</div>' +
-        '<nav class="wc-deep-tabs" aria-label="深度工作台导航">' + tabs.map(function (t) {
+        '<nav class="wc-deep-tabs" aria-label="课堂总树展开工作区导航">' + tabs.map(function (t) {
           var active = tab === t[0];
           return '<button type="button" class="wc-deep-tab ' + (active ? 'is-active' : '') + '" data-action="select-deep-tab" data-tab="' + t[0] + '" ' + (active ? 'aria-current="page"' : '') + '>' + icon(t[2], 17) + '<span>' + t[1] + '</span></button>';
         }).join('') + '</nav>' +

@@ -6,7 +6,7 @@
   --wc-olive: #5a6a3b; --wc-olive-strong: #46542d; --wc-olive-soft: #e9eddf;
   --wc-ochre: #a57935; --wc-ochre-soft: #f4e7cf; --wc-mauve: #756781; --wc-mauve-soft: #ece7f0;
   --wc-blue: #607684; --wc-blue-soft: #e5ecef; --wc-danger: #9b443e; --wc-danger-soft: #f5dfdc;
-  --wc-flower: #c56f5b; --wc-flower-soft: #f6e7e2; --wc-fruit: #b8893e; --wc-fruit-soft: #f5edd9;
+  --wc-flower: #c56f5b; --wc-flower-soft: #f6e7e2; --wc-repeat: #5d7d8b; --wc-repeat-soft: #e4edf0; --wc-fruit: #b8893e; --wc-fruit-soft: #f5edd9;
   --wc-shadow: 0 14px 38px rgba(67, 62, 50, .09); --wc-shadow-soft: 0 6px 18px rgba(67, 62, 50, .06);
   --wc-radius: 18px; --wc-radius-sm: 11px;
   --wc-font-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
@@ -53,6 +53,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .wc-badge--danger { background: var(--wc-danger-soft); color: var(--wc-danger); }
 .wc-badge--flower { background: var(--wc-flower-soft); color: #914a38; }
 .wc-badge--fruit { background: var(--wc-fruit-soft); color: #805a20; }
+.wc-badge--repeat { background: var(--wc-repeat-soft); color: #3f5c68; }
 .wc-avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; font-size: 14px; font-weight: 800; color: #fff; background: var(--wc-olive); }
 .wc-avatar--ochre { background: var(--wc-ochre); } .wc-avatar--mauve { background: var(--wc-mauve); } .wc-avatar--blue { background: var(--wc-blue); }
 .wc-avatar--sm { width: 28px; height: 28px; font-size: 11px; } .wc-avatar--xs { width: 20px; height: 20px; font-size: 9px; }
